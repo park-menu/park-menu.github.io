@@ -270,15 +270,15 @@ function draw() {
   $('#addTxt').textContent = TAB === 'offers' ? 'إضافة عرض' : `إضافة صنف في ${c.title}`;
   $('#hint').textContent = TAB === 'offers'
     ? 'العروض تطلع فوق في أول المنيو وتتقلب وحدها. تقدر تدير عرض بتفاصيل (صورة + كلام + سعر) ولا صورة بس.'
-    : 'دوس ✏️ باش تعدّل، 👁️ باش تخفي الصنف من المنيو من غير ما تمسحه، والأسهم باش تبدّل الترتيب.';
+    : 'اضغط ✏️ باش تعدّل، واضغط 👁️ باش يظهر في المنيو ولا ما يظهرش (من غير ما يتمسح)، والأسهم باش تبدّل الترتيب.';
   let b = '';
   if (S.MODE === 'local') b += `<div class="banner demo">⚠️ <div>وضع تجريبي: التعديلات تتحفظ في هذا الجهاز بس، والمنيو اللي يشوفوه الزباين ما يتغيرش لين نربطوا Firebase. <button class="btn ghost" id="reset" style="padding:4px 0;font-size:13px;text-decoration:underline">رجّع المنيو الأصلي</button></div></div>`;
-  if (S.MODE === 'firebase' && !seeded) b += `<div class="banner seed"><b>قاعدة البيانات فاضية.</b><span>دوس الزر باش ننقلوا المنيو الحالي (كل الأصناف والعروض) لقاعدة البيانات، وبعدها تعدّل عليه براحتك.</span><button class="btn pri" id="seed">انقل المنيو الحالي</button></div>`;
+  if (S.MODE === 'firebase' && !seeded) b += `<div class="banner seed"><b>قاعدة البيانات فاضية.</b><span>اضغط الزر باش ننقلوا المنيو الحالي (كل الأصناف والعروض) لقاعدة البيانات، وبعدها تعدّل عليه براحتك.</span><button class="btn pri" id="seed">انقل المنيو الحالي</button></div>`;
   $('#banners').innerHTML = b;
   $('#reset') && ($('#reset').onclick = () => { if (confirm('متأكد؟ كل التعديلات التجريبية حتنمسح.')) { S.resetDemo(); start({ email: 'تجريبي' }); } });
   $('#seed') && ($('#seed').onclick = async e => { e.target.disabled = true; try { await S.seed(); toast('تم نقل المنيو ✓'); await start({ email: $('#who').textContent }); } catch (er) { toast(errMsg(er), true); e.target.disabled = false; } });
 
-  if (!L.length) { $('#list').innerHTML = `<div class="empty">ما فيش حاجة هني لتوا.<br>دوس "إضافة" تحت.</div>`; return; }
+  if (!L.length) { $('#list').innerHTML = `<div class="empty">ما فيش حاجة هني لتوا.<br>اضغط "إضافة" تحت.</div>`; return; }
   $('#list').innerHTML = L.map((x, k) => {
     const title = TAB === 'offers' ? (x.title || (x.mode === 'image' ? 'عرض بصورة' : 'عرض')) : x.name;
     const sub = TAB === 'offers'
@@ -287,10 +287,10 @@ function draw() {
     const pr = TAB === 'offers' ? (x.price !== null && x.price !== '' && x.price !== undefined ? `${x.price} د.ل` : '') : priceTxt(x);
     return `<div class="row ${x.hidden ? 'off' : ''}">
       ${thumb(x)}
-      <div class="inf"><h3>${esc(title)}${x.hidden ? '<span class="badge">مخفي</span>' : ''}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}${pr ? `<div class="pr">${esc(pr)}</div>` : ''}</div>
+      <div class="inf"><h3>${esc(title)}${x.hidden ? '<span class="badge">لا يظهر في المنيو</span>' : ''}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}${pr ? `<div class="pr">${esc(pr)}</div>` : ''}</div>
       <div class="acts">
         <div class="mv"><button data-a="up" data-k="${k}" ${k ? '' : 'disabled'} aria-label="لفوق">${ic.up}</button><button data-a="down" data-k="${k}" ${k < L.length - 1 ? '' : 'disabled'} aria-label="لتحت">${ic.down}</button></div>
-        <button data-a="vis" data-k="${k}" aria-label="إظهار/إخفاء">${x.hidden ? ic.eyeOff : ic.eye}</button>
+        <button data-a="vis" data-k="${k}" aria-label="يظهر / لا يظهر في المنيو">${x.hidden ? ic.eyeOff : ic.eye}</button>
         <button class="ed" data-a="edit" data-k="${k}" aria-label="تعديل">${ic.edit}</button>
         <button class="del" data-a="del" data-k="${k}" aria-label="مسح">${ic.del}</button>
       </div></div>`;
@@ -310,10 +310,10 @@ $('#list').onclick = async e => {
   const L = listFor(TAB), k = +b.dataset.k, x = L[k], c = col();
   try {
     if (b.dataset.a === 'edit') return openForm(x);
-    if (b.dataset.a === 'vis') { await put(c, { ...x, hidden: !x.hidden }); toast(x.hidden ? 'رجع يطلع في المنيو ✓' : 'تخبّى من المنيو ✓'); }
+    if (b.dataset.a === 'vis') { await put(c, { ...x, hidden: !x.hidden }); toast(x.hidden ? 'يظهر في المنيو ✓' : 'لا يظهر في المنيو ✓'); }
     if (b.dataset.a === 'del') {
       const name = TAB === 'offers' ? (x.title || 'العرض هذا') : x.name;
-      if (!confirm(`تبي تمسح "${name}" نهائياً؟\nلو تبي تخبيه بس، استعمل زر العين.`)) return;
+      if (!confirm(`تبي تمسح "${name}" نهائياً؟\nلو تبي بس ما يظهرش في المنيو، اضغط زر العين.`)) return;
       await S.remove(c, x.id);
       if (c === 'offers') DATA.offers = DATA.offers.filter(o => o.id !== x.id); else DATA.items = DATA.items.filter(i => i.id !== x.id);
       toast('تمسح ✓');
@@ -372,7 +372,7 @@ function imgBlock(src, wide, note) {
       <div class="imgprev ${wide ? 'wide' : ''} ${src ? 'has' : ''}" id="prev" style="${src ? `background-image:url('${esc(src)}')` : ''}">${src ? '' : 'ما فيش صورة'}</div>
       <div class="imgbtns">
         <label class="btn sec"><input type="file" accept="image/*" id="file" hidden>${src ? 'بدّل الصورة' : 'اختار صورة'}</label>
-        <button type="button" class="btn ghost" id="noimg" ${src ? '' : 'hidden'}>شيل الصورة</button>
+        <button type="button" class="btn ghost" id="noimg" ${src ? '' : 'hidden'}>حذف الصورة</button>
       </div>
     </div></div>`;
 }
@@ -398,7 +398,7 @@ function renderForm(isNew) {
     h += `<div class="seg" id="mode"><button type="button" data-m="details" class="${F.mode !== 'image' ? 'on' : ''}">عرض بتفاصيل</button><button type="button" data-m="image" class="${F.mode === 'image' ? 'on' : ''}">صورة بس</button></div>`;
     if (F.mode === 'image') {
       h += imgBlock(F.img, true, 'تعبي الكرت كامل. أحسن مقاس: مستطيل بالعرض تقريباً 1200×700');
-      h += `<div class="card"><h4>كلام يطلع لما الزبون يدوس على الصورة <small style="font-weight:500;color:var(--muted)">(اختياري)</small></h4>
+      h += `<div class="card"><h4>كلام يطلع لما الزبون يضغط على الصورة <small style="font-weight:500;color:var(--muted)">(اختياري)</small></h4>
         <label class="f"><span>العنوان</span><input class="in" id="title" value="${esc(F.title)}" placeholder="مثلاً: عرض الخميس"></label>
         <label class="f" style="margin:0"><span>التفاصيل</span><textarea class="in" id="text" placeholder="مثلاً: اطلب 3 وجبات وخوذ 2 مجاناً">${esc(F.text)}</textarea></label></div>`;
     } else {
@@ -408,7 +408,7 @@ function renderForm(isNew) {
         <label class="f"><span>تفاصيل العرض <small>(اختياري)</small></span><textarea class="in" id="text" placeholder="مثلاً: اطلب 3 وجبات وخوذ 2 مجاناً">${esc(F.text)}</textarea></label>
         <label class="f" style="margin:0"><span>السعر <small>(اختياري — خليه فاضي لو العرض ما عندهش سعر)</small></span><input class="in num" id="price" inputmode="decimal" value="${esc(F.price ?? '')}" placeholder="د.ل"></label></div>`;
       h += imgBlock(F.img, false, 'تطلع على اليسار. لو ما حطيتش، تاخذ صورة الصنف المربوط');
-      h += `<div class="card"><label class="f" style="margin:0"><span>اربطه بصنف <small>(اختياري — لما الزبون يدوس على العرض يفتحله الصنف)</small></span>
+      h += `<div class="card"><label class="f" style="margin:0"><span>اربطه بصنف <small>(اختياري — لما الزبون يضغط على العرض يفتحله الصنف)</small></span>
         <select class="in" id="itemId"><option value="">ما فيش</option>${CATS.filter(k => k.id !== 'offers').map(k => `<optgroup label="${k.title}">${DATA.items.filter(i => i.cat === k.id).map(i => `<option value="${esc(i.id)}" ${F.itemId === i.id ? 'selected' : ''}>${esc(i.name)}${i.cat === 'half' ? ' — ' + esc((i.flavors || []).join('، ')) : ''}</option>`).join('')}</optgroup>`).join('')}</select></label></div>`;
     }
   } else {
@@ -423,7 +423,7 @@ function renderForm(isNew) {
     h += `<div class="card"><h4>السعر</h4>`;
     if (!adds) h += `<div class="seg" id="pmode"><button type="button" data-p="one" class="${multi ? '' : 'on'}">سعر واحد</button><button type="button" data-p="multi" class="${multi ? 'on' : ''}">أكثر من سعر</button></div>`;
     if (multi && !adds) {
-      h += `<div id="vars">${F.vars.map((v, n) => `<div class="vrow"><input class="in n" placeholder="مثلاً: دجاج" value="${esc(v.n)}"><input class="in p num" inputmode="decimal" placeholder="د.ل" value="${esc(v.p)}"><button type="button" data-rm="${n}" aria-label="شيل">${ic.x}</button></div>`).join('')}</div>
+      h += `<div id="vars">${F.vars.map((v, n) => `<div class="vrow"><input class="in n" placeholder="مثلاً: دجاج" value="${esc(v.n)}"><input class="in p num" inputmode="decimal" placeholder="د.ل" value="${esc(v.p)}"><button type="button" data-rm="${n}" aria-label="حذف">${ic.x}</button></div>`).join('')}</div>
         <button type="button" class="btn sec full" id="addv">+ زيد نوع</button>`;
     } else {
       h += `<input class="in num" id="price" inputmode="decimal" value="${esc(F.price ?? '')}" placeholder="د.ل">`;
@@ -431,7 +431,7 @@ function renderForm(isNew) {
     h += `</div>`;
     h += imgBlock(F.img, false, half ? 'لو ما حطيتش صورة، تطلع بيتزا طويلة مركّبة من النكهات' : 'يفضّل PNG بخلفية شفافة');
   }
-  h += `<div class="card"><label class="switch">يطلع في المنيو<input type="checkbox" id="shown" ${F.hidden ? '' : 'checked'}></label></div>`;
+  h += `<div class="card"><label class="switch">يظهر في المنيو<input type="checkbox" id="shown" ${F.hidden ? '' : 'checked'}></label></div>`;
   h += `<div class="mf"><button type="button" class="btn sec" id="cancel">إلغاء</button><button type="submit" class="btn pri" id="saveBtn">حفظ</button></div>`;
   M.innerHTML = h;
   bindForm(isNew);
