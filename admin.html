@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F64C04">
+<meta name="robots" content="noindex">
+<title>Slice &amp; Wing | لوحة التحكم</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#F64C04;--orange2:#FF7A1A;--yellow:#FFC20E;--cream:#FFF7EA;--cream2:#FCEBD0;--ink:#3B1A0B;--brown:#9B2C0B;--muted:#8A6A55;--line:#F0DCC0;--red:#D92D20;--green:#16A34A;--shadow:0 10px 26px -14px rgba(155,44,11,.35)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Rubik',system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+.num{font-family:'Baloo Bhai 2','Rubik',sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 120px}
+.hide{display:none!important}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,#FF7A1A,#F64C04 60%,#C93A00)}
+.lbox{width:100%;max-width:360px;background:#fff;border-radius:28px;padding:26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);text-align:center}
+.lbox img{width:120px;margin:-70px auto 10px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25))}
+.lbox h1{font-weight:900;font-size:22px;color:var(--brown);margin-bottom:16px}
+
+/* fields */
+.f{display:block;text-align:right;margin-bottom:12px}
+.f>span{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--brown)}
+.f>span small{font-weight:500;color:var(--muted)}
+.in{width:100%;border:1.5px solid var(--line);background:#FFFCF7;border-radius:14px;padding:12px 14px;font-size:16px;outline:0;transition:.2s}
+.in:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(246,76,4,.12)}
+textarea.in{min-height:84px;resize:vertical;line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:800;font-size:15px;transition:.2s}
+.btn.pri{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff;box-shadow:0 10px 20px -10px rgba(246,76,4,.9)}
+.btn.sec{background:var(--cream2);color:var(--brown)}
+.btn.ghost{color:var(--muted)}
+.btn.danger{background:#FDECEA;color:var(--red)}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.full{width:100%}
+.err{color:var(--red);font-size:13px;font-weight:600;min-height:18px;margin:4px 0 10px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.hd img{height:40px}
+.hd h1{font-weight:900;font-size:17px;color:var(--brown);flex:1}
+.hd h1 small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.ib{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);color:var(--brown)}
+.tabs{max-width:720px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:99px;background:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 12px -8px rgba(155,44,11,.4)}
+.tab svg{width:19px;height:19px;color:var(--orange)}
+.tab b{font-family:'Baloo Bhai 2';font-size:12px;background:var(--cream2);border-radius:99px;padding:0 7px;color:var(--brown)}
+.tab.on{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff}
+.tab.on svg{color:#fff}.tab.on b{background:rgba(255,255,255,.25);color:#fff}
+
+.banner{margin:14px 0 0;padding:12px 14px;border-radius:16px;font-size:13.5px;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+.banner.demo{background:#FFF4CC;color:#7A5400}
+.banner.seed{background:#fff;box-shadow:var(--shadow);flex-direction:column}
+.hint{margin:16px 2px 10px;color:var(--muted);font-size:13px;line-height:1.6}
+
+/* list */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px;box-shadow:var(--shadow);transition:.25s}
+.row.off{opacity:.55}
+.th{width:64px;height:64px;border-radius:14px;background:var(--cream2);flex:none;display:grid;place-items:center;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:contain}
+.th.cover img{object-fit:cover}
+.th .no{font-size:10px;color:var(--muted);font-weight:700;text-align:center;line-height:1.3}
+.th .mini{display:flex;width:56px;height:22px;border-radius:12px;overflow:hidden;border:3px solid #D98A3A}
+.th .mini span{flex:1;background-size:300%;background-position:30% 32%}
+.inf{flex:1;min-width:0}
+.inf h3{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inf p{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.inf .pr{font-family:'Baloo Bhai 2';font-weight:800;color:var(--orange);font-size:16px;margin-top:2px}
+.inf .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--cream2);color:var(--brown);margin-inline-start:4px;vertical-align:middle}
+.acts{display:flex;align-items:center;gap:2px;flex:none}
+.acts button{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted)}
+.acts button:active{background:var(--cream2)}
+.acts .ed{color:var(--orange)}
+.acts .del{color:var(--red)}
+.mv{display:flex;flex-direction:column}
+.mv button{height:24px}
+.mv button[disabled]{opacity:.25}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;font-weight:600}
+
+.fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;padding:14px 26px;border-radius:99px;font-size:16px}
+
+/* modal */
+#ov{position:fixed;inset:0;background:rgba(40,15,4,.5);z-index:40;opacity:0;pointer-events:none;transition:.3s}
+#ov.open{opacity:1;pointer-events:auto}
+#modal{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:620px;margin:0 auto;max-height:94vh;overflow-y:auto;background:var(--cream);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+#modal.open{transform:none}
+@media(min-width:700px){#modal{bottom:auto;top:50%;border-radius:26px;transform:translateY(-40%) scale(.95);opacity:0;pointer-events:none;transition:.3s}#modal.open{transform:translateY(-50%);opacity:1;pointer-events:auto}}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mh h2{font-weight:900;font-size:20px;color:var(--brown)}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card>h4{font-weight:800;font-size:14px;margin-bottom:10px;color:var(--ink)}
+
+.imgbox{display:flex;gap:12px;align-items:center}
+.imgprev{width:110px;height:110px;border-radius:16px;background:var(--cream2) center/contain no-repeat;flex:none;display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:700;text-align:center;border:2px dashed var(--line);overflow:hidden}
+.imgprev.has{border-style:solid;border-color:transparent}
+.imgprev.wide{width:100%;height:150px;background-size:cover}
+.imgbtns{display:flex;flex-direction:column;gap:8px;flex:1}
+.imgbtns label{cursor:pointer}
+.imgbox.col{flex-direction:column;align-items:stretch}
+.imgbox.col .imgbtns{flex-direction:row}
+.imgbox.col .imgbtns>*{flex:1}
+
+.seg{display:flex;background:var(--cream2);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;padding:10px 6px;border-radius:11px;font-weight:700;font-size:14px;color:var(--brown)}
+.seg button.on{background:#fff;color:var(--orange);box-shadow:0 4px 10px -6px rgba(155,44,11,.5)}
+.vrow{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.vrow .in{padding:10px 12px}
+.vrow .n{flex:1.4}.vrow .p{flex:1}
+.vrow button{width:38px;height:38px;border-radius:10px;background:#FDECEA;color:var(--red);flex:none;display:grid;place-items:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:14px}
+.switch input{appearance:none;width:50px;height:30px;border-radius:99px;background:#E5D5C0;position:relative;transition:.25s;flex:none;cursor:pointer}
+.switch input::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:.25s}
+.switch input:checked{background:var(--green)}
+.switch input:checked::after{right:23px}
+.mf{display:flex;gap:10px;position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:var(--cream);padding:12px 0 4px;margin-top:6px}
+.mf .pri{flex:1}
+
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-120px);z-index:90;background:var(--ink);color:#fff;font-weight:700;padding:12px 20px;border-radius:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:.4s cubic-bezier(.34,1.56,.64,1);font-size:14px;max-width:90vw}
+#toast.show{transform:translate(-50%,0)}
+#toast.bad{background:var(--red)}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--cream);z-index:100}
+#boot .spin{width:34px;height:34px;border-color:var(--cream2);border-top-color:var(--orange)}
+</style>
+</head>
+<body>
+<div id="boot"><div class="spin"></div></div>
+
+<!-- ===== الدخول ===== -->
+<section id="login" class="hide">
+  <form class="lbox" id="lform">
+    <img src="img/logo.webp" alt="Slice &amp; Wing">
+    <h1>لوحة التحكم</h1>
+    <div id="demoNote" class="banner demo hide" style="margin:0 0 14px;text-align:right">وضع تجريبي: Firebase مش مربوط لتوا، والتعديلات تتحفظ في هذا الجهاز بس.</div>
+    <label class="f" id="fEmail"><span>الإيميل</span><input class="in" type="email" id="email" autocomplete="username" dir="ltr"></label>
+    <label class="f" id="fPass"><span>كلمة السر</span><input class="in" type="password" id="pass" autocomplete="current-password" dir="ltr"></label>
+    <div class="err" id="lerr"></div>
+    <button class="btn pri full" id="lbtn" type="submit">دخول</button>
+  </form>
+</section>
+
+<!-- ===== اللوحة ===== -->
+<section id="app" class="hide">
+  <header>
+    <div class="hd">
+      <img src="img/logo.webp" alt="">
+      <h1>لوحة التحكم<small id="who"></small></h1>
+      <a class="ib" href="./" target="_blank" title="افتح المنيو" aria-label="افتح المنيو">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </a>
+      <button class="ib" id="out" title="خروج" aria-label="خروج">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+  <div class="wrap">
+    <div id="banners"></div>
+    <p class="hint" id="hint"></p>
+    <div class="list" id="list"></div>
+  </div>
+  <button class="btn pri fab" id="add">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    <span id="addTxt">إضافة</span>
+  </button>
+</section>
+
+<div id="ov"></div>
+<form id="modal" novalidate></form>
+<div id="toast"></div>
+
+<script type="module">
+import { CATS, FLAVORS } from './js/data.js';
+import { ICONS } from './js/icons.js';
+import * as S from './js/store.js';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ic = {
+  up: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>',
+  down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  eye: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.5 0-10-7-10-7a18 18 0 0 1 4.1-5M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 0 1-4.2-4.2M2 2l20 20"/></svg>',
+  edit: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  del: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',
+  x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+};
+
+let DATA = { items: [], offers: [] }, TAB = 'offers', seeded = true;
+const catOf = id => CATS.find(c => c.id === id);
+const col = () => TAB === 'offers' ? 'offers' : 'items';
+const listFor = t => t === 'offers' ? DATA.offers : DATA.items.filter(i => i.cat === t);
+const hasVars = i => Array.isArray(i.vars) && i.vars.length > 0;
+const priceTxt = i => hasVars(i) ? i.vars.map(v => `${v.n} ${v.p}`).join(' • ') + ' د.ل' : (i.price !== null && i.price !== '' && i.price !== undefined ? `${i.price} د.ل` : '');
+
+/* ---------- toast ---------- */
+let tt;
+function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
+const errMsg = e => {
+  const c = e && e.code || '';
+  if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found') || c.includes('invalid-email')) return 'الإيميل ولا كلمة السر غلط';
+  if (c.includes('too-many-requests')) return 'محاولات هلبا، استنى شوية وعاود';
+  if (c.includes('permission-denied')) return 'ما عندكش صلاحية تعدّل (الإيميل مش مسموح في قواعد Firebase)';
+  if (c.includes('network') || c.includes('unavailable')) return 'في مشكلة في النت، عاود جرّب';
+  return e && e.message || 'صار خطأ، عاود جرّب';
+};
+
+/* ---------- login ---------- */
+if (S.MODE === 'local') { $('#demoNote').classList.remove('hide'); $('#fEmail').classList.add('hide'); $('#fPass').classList.add('hide'); $('#lbtn').textContent = 'ادخل للتجربة'; }
+$('#lform').onsubmit = async e => {
+  e.preventDefault(); $('#lerr').textContent = '';
+  const b = $('#lbtn'); b.disabled = true;
+  try { await S.login($('#email').value.trim(), $('#pass').value); if (S.MODE === 'local') start({ email: 'تجريبي' }); }
+  catch (er) { $('#lerr').textContent = errMsg(er); }
+  b.disabled = false;
+};
+$('#out').onclick = async () => { await S.logout(); if (S.MODE === 'local') show(null); };
+
+function show(user) {
+  $('#boot').classList.add('hide');
+  $('#login').classList.toggle('hide', !!user);
+  $('#app').classList.toggle('hide', !user);
+}
+async function start(user) {
+  show(user);
+  if (!user) return;
+  $('#who').textContent = S.MODE === 'local' ? 'وضع تجريبي' : user.email;
+  try { const d = await S.loadMenu(); DATA = { items: d.items, offers: d.offers }; seeded = d.seeded; }
+  catch (e) { toast(errMsg(e), true); }
+  drawTabs(); draw();
+}
+S.onUser(start);
+
+/* ---------- tabs + list ---------- */
+function drawTabs() {
+  $('#tabs').innerHTML = CATS.map(c => `<button class="tab ${c.id === TAB ? 'on' : ''}" data-tab="${c.id}">${ICONS[c.id]}${c.title}<b>${listFor(c.id).length}</b></button>`).join('');
+}
+$('#tabs').onclick = e => { const t = e.target.closest('[data-tab]'); if (!t) return; TAB = t.dataset.tab; drawTabs(); draw(); scrollTo({ top: 0 }); };
+
+function thumb(x) {
+  if (TAB === 'offers') {
+    const it = x.itemId && DATA.items.find(i => i.id === x.itemId);
+    const src = x.img || (it && it.img);
+    if (src) return `<div class="th ${x.mode === 'image' ? 'cover' : ''}"><img src="${esc(src)}" alt=""></div>`;
+    if (it && it.flavors) return `<div class="th">${mini(it.flavors)}</div>`;
+    return `<div class="th"><span class="no">بدون<br>صورة</span></div>`;
+  }
+  if (x.img) return `<div class="th"><img src="${esc(x.img)}" alt="" loading="lazy"></div>`;
+  if (x.cat === 'half') return `<div class="th">${mini(x.flavors || [])}</div>`;
+  return `<div class="th"><span class="no">بدون<br>صورة</span></div>`;
+}
+const mini = f => `<div class="mini">${f.map(n => `<span style="background-image:url('${esc(FLAVORS[n] || 'img/pz-margherita.webp')}')"></span>`).join('')}</div>`;
+
+function draw() {
+  const c = catOf(TAB), L = listFor(TAB);
+  $('#addTxt').textContent = TAB === 'offers' ? 'إضافة عرض' : `إضافة صنف في ${c.title}`;
+  $('#hint').textContent = TAB === 'offers'
+    ? 'العروض تطلع فوق في أول المنيو وتتقلب وحدها. تقدر تدير عرض بتفاصيل (صورة + كلام + سعر) ولا صورة بس.'
+    : 'دوس ✏️ باش تعدّل، 👁️ باش تخفي الصنف من المنيو من غير ما تمسحه، والأسهم باش تبدّل الترتيب.';
+  let b = '';
+  if (S.MODE === 'local') b += `<div class="banner demo">⚠️ <div>وضع تجريبي: التعديلات تتحفظ في هذا الجهاز بس، والمنيو اللي يشوفوه الزباين ما يتغيرش لين نربطوا Firebase. <button class="btn ghost" id="reset" style="padding:4px 0;font-size:13px;text-decoration:underline">رجّع المنيو الأصلي</button></div></div>`;
+  if (S.MODE === 'firebase' && !seeded) b += `<div class="banner seed"><b>قاعدة البيانات فاضية.</b><span>دوس الزر باش ننقلوا المنيو الحالي (كل الأصناف والعروض) لقاعدة البيانات، وبعدها تعدّل عليه براحتك.</span><button class="btn pri" id="seed">انقل المنيو الحالي</button></div>`;
+  $('#banners').innerHTML = b;
+  $('#reset') && ($('#reset').onclick = () => { if (confirm('متأكد؟ كل التعديلات التجريبية حتنمسح.')) { S.resetDemo(); start({ email: 'تجريبي' }); } });
+  $('#seed') && ($('#seed').onclick = async e => { e.target.disabled = true; try { await S.seed(); toast('تم نقل المنيو ✓'); await start({ email: $('#who').textContent }); } catch (er) { toast(errMsg(er), true); e.target.disabled = false; } });
+
+  if (!L.length) { $('#list').innerHTML = `<div class="empty">ما فيش حاجة هني لتوا.<br>دوس "إضافة" تحت.</div>`; return; }
+  $('#list').innerHTML = L.map((x, k) => {
+    const title = TAB === 'offers' ? (x.title || (x.mode === 'image' ? 'عرض بصورة' : 'عرض')) : x.name;
+    const sub = TAB === 'offers'
+      ? (x.mode === 'image' ? 'صورة بس' : [x.tag, x.text].filter(Boolean).join(' — '))
+      : (x.cat === 'half' ? (x.flavors || []).join(' • ') : (x.en || x.desc || ''));
+    const pr = TAB === 'offers' ? (x.price !== null && x.price !== '' && x.price !== undefined ? `${x.price} د.ل` : '') : priceTxt(x);
+    return `<div class="row ${x.hidden ? 'off' : ''}">
+      ${thumb(x)}
+      <div class="inf"><h3>${esc(title)}${x.hidden ? '<span class="badge">مخفي</span>' : ''}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}${pr ? `<div class="pr">${esc(pr)}</div>` : ''}</div>
+      <div class="acts">
+        <div class="mv"><button data-a="up" data-k="${k}" ${k ? '' : 'disabled'} aria-label="لفوق">${ic.up}</button><button data-a="down" data-k="${k}" ${k < L.length - 1 ? '' : 'disabled'} aria-label="لتحت">${ic.down}</button></div>
+        <button data-a="vis" data-k="${k}" aria-label="إظهار/إخفاء">${x.hidden ? ic.eyeOff : ic.eye}</button>
+        <button class="ed" data-a="edit" data-k="${k}" aria-label="تعديل">${ic.edit}</button>
+        <button class="del" data-a="del" data-k="${k}" aria-label="مسح">${ic.del}</button>
+      </div></div>`;
+  }).join('');
+}
+
+/* ---------- row actions ---------- */
+async function put(c, obj) {
+  await S.save(c, obj);
+  const arr = c === 'offers' ? DATA.offers : DATA.items;
+  const k = arr.findIndex(x => x.id === obj.id);
+  if (k >= 0) arr[k] = obj; else arr.push(obj);
+  arr.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+$('#list').onclick = async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const L = listFor(TAB), k = +b.dataset.k, x = L[k], c = col();
+  try {
+    if (b.dataset.a === 'edit') return openForm(x);
+    if (b.dataset.a === 'vis') { await put(c, { ...x, hidden: !x.hidden }); toast(x.hidden ? 'رجع يطلع في المنيو ✓' : 'تخبّى من المنيو ✓'); }
+    if (b.dataset.a === 'del') {
+      const name = TAB === 'offers' ? (x.title || 'العرض هذا') : x.name;
+      if (!confirm(`تبي تمسح "${name}" نهائياً؟\nلو تبي تخبيه بس، استعمل زر العين.`)) return;
+      await S.remove(c, x.id);
+      if (c === 'offers') DATA.offers = DATA.offers.filter(o => o.id !== x.id); else DATA.items = DATA.items.filter(i => i.id !== x.id);
+      toast('تمسح ✓');
+    }
+    if (b.dataset.a === 'up' || b.dataset.a === 'down') {
+      const j = b.dataset.a === 'up' ? k - 1 : k + 1;
+      const arr = [...L]; [arr[k], arr[j]] = [arr[j], arr[k]];
+      // نعطوا كل واحد رقم ترتيب جديد، ونحفظوا بس اللي تغيّر
+      const changed = arr.map((it, n) => it.order === n + 1 ? null : { ...it, order: n + 1 }).filter(Boolean);
+      await Promise.all(changed.map(it => put(c, it)));
+    }
+    drawTabs(); draw();
+  } catch (er) { toast(errMsg(er), true); }
+};
+
+/* ---------- image compress ---------- */
+function compress(file, max) {
+  return new Promise((res, rej) => {
+    const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = im.naturalWidth, h = im.naturalHeight;
+      const LIMIT = 850000;
+      const draw = (m, type, q, bg) => {
+        const s = Math.min(1, m / Math.max(w, h)), cv = document.createElement('canvas');
+        cv.width = Math.round(w * s); cv.height = Math.round(h * s);
+        const cx = cv.getContext('2d');
+        if (bg) { cx.fillStyle = bg; cx.fillRect(0, 0, cv.width, cv.height); }
+        cx.drawImage(im, 0, 0, cv.width, cv.height);
+        return cv.toDataURL(type, q);
+      };
+      let d = draw(max, 'image/webp', .82);
+      if (d.startsWith('data:image/webp') && d.length < LIMIT) return res(d);
+      if (!d.startsWith('data:image/webp')) { // المتصفح ما يدعمش webp (آيفون قديم) → PNG يحافظ على الشفافية
+        for (const m of [max, Math.round(max * .75), Math.round(max * .6)]) { d = draw(m, 'image/png'); if (d.length < LIMIT) return res(d); }
+      } else { for (const m of [Math.round(max * .75), Math.round(max * .6)]) { d = draw(m, 'image/webp', .75); if (d.length < LIMIT) return res(d); } }
+      d = draw(Math.round(max * .8), 'image/jpeg', .8, '#FFF7EA');
+      d.length < LIMIT ? res(d) : rej(new Error('الصورة كبيرة هلبا، جرّب صورة أصغر'));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('ما قدرناش نقروا الصورة هذي')); };
+    im.src = url;
+  });
+}
+
+/* ---------- form ---------- */
+const M = $('#modal'), OV = $('#ov');
+let F = null; // the object being edited
+
+function closeForm() { M.classList.remove('open'); OV.classList.remove('open'); document.body.style.overflow = ''; }
+OV.onclick = closeForm;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeForm(); });
+
+function imgBlock(src, wide, note) {
+  return `<div class="card"><h4>الصورة ${note ? `<small style="font-weight:500;color:var(--muted)">— ${note}</small>` : ''}</h4>
+    <div class="imgbox ${wide ? 'col' : ''}">
+      <div class="imgprev ${wide ? 'wide' : ''} ${src ? 'has' : ''}" id="prev" style="${src ? `background-image:url('${esc(src)}')` : ''}">${src ? '' : 'ما فيش صورة'}</div>
+      <div class="imgbtns">
+        <label class="btn sec"><input type="file" accept="image/*" id="file" hidden>${src ? 'بدّل الصورة' : 'اختار صورة'}</label>
+        <button type="button" class="btn ghost" id="noimg" ${src ? '' : 'hidden'}>شيل الصورة</button>
+      </div>
+    </div></div>`;
+}
+
+function openForm(x) {
+  const isNew = !x;
+  const off = TAB === 'offers';
+  if (off) F = x ? structuredClone(x) : { id: S.newId(), order: (DATA.offers.at(-1)?.order ?? 0) + 1, hidden: false, mode: 'details', tag: '', title: '', text: '', price: null, img: null, itemId: null };
+  else {
+    const L = listFor(TAB);
+    F = x ? structuredClone(x) : { id: S.newId(), cat: TAB, order: (L.at(-1)?.order ?? 0) + 1, hidden: false, name: TAB === 'half' ? 'بيتزا نص متر' : '', en: TAB === 'half' ? 'Half Meter Pizza' : '', desc: '', price: null, vars: TAB === 'pastry' ? [{ n: 'دجاج', p: '' }, { n: 'لحم', p: '' }] : null, flavors: TAB === 'half' ? ['', '', ''] : null, img: null };
+  }
+  renderForm(isNew);
+  M.classList.add('open'); OV.classList.add('open'); document.body.style.overflow = 'hidden';
+  M.scrollTop = 0;
+}
+
+function renderForm(isNew) {
+  const off = TAB === 'offers', c = catOf(TAB);
+  let h = `<div class="mh"><h2>${isNew ? (off ? 'عرض جديد' : 'صنف جديد') : 'تعديل'}${off ? '' : ` <small style="font-size:13px;color:var(--muted);font-weight:600">في ${c.title}</small>`}</h2><button type="button" class="ib" id="mx" aria-label="سكّر">${ic.x}</button></div>`;
+
+  if (off) {
+    h += `<div class="seg" id="mode"><button type="button" data-m="details" class="${F.mode !== 'image' ? 'on' : ''}">عرض بتفاصيل</button><button type="button" data-m="image" class="${F.mode === 'image' ? 'on' : ''}">صورة بس</button></div>`;
+    if (F.mode === 'image') {
+      h += imgBlock(F.img, true, 'تعبي الكرت كامل. أحسن مقاس: مستطيل بالعرض تقريباً 1200×700');
+      h += `<div class="card"><h4>كلام يطلع لما الزبون يدوس على الصورة <small style="font-weight:500;color:var(--muted)">(اختياري)</small></h4>
+        <label class="f"><span>العنوان</span><input class="in" id="title" value="${esc(F.title)}" placeholder="مثلاً: عرض الخميس"></label>
+        <label class="f" style="margin:0"><span>التفاصيل</span><textarea class="in" id="text" placeholder="مثلاً: اطلب 3 وجبات وخوذ 2 مجاناً">${esc(F.text)}</textarea></label></div>`;
+    } else {
+      h += `<div class="card">
+        <label class="f"><span>كلمة صغيرة فوق <small>(اختياري — مثلاً: كنتاكي، عرض الخميس)</small></span><input class="in" id="tag" value="${esc(F.tag)}"></label>
+        <label class="f"><span>عنوان العرض</span><input class="in" id="title" value="${esc(F.title)}" placeholder="مثلاً: وجبة ماكس"></label>
+        <label class="f"><span>تفاصيل العرض <small>(اختياري)</small></span><textarea class="in" id="text" placeholder="مثلاً: اطلب 3 وجبات وخوذ 2 مجاناً">${esc(F.text)}</textarea></label>
+        <label class="f" style="margin:0"><span>السعر <small>(اختياري — خليه فاضي لو العرض ما عندهش سعر)</small></span><input class="in num" id="price" inputmode="decimal" value="${esc(F.price ?? '')}" placeholder="د.ل"></label></div>`;
+      h += imgBlock(F.img, false, 'تطلع على اليسار. لو ما حطيتش، تاخذ صورة الصنف المربوط');
+      h += `<div class="card"><label class="f" style="margin:0"><span>اربطه بصنف <small>(اختياري — لما الزبون يدوس على العرض يفتحله الصنف)</small></span>
+        <select class="in" id="itemId"><option value="">ما فيش</option>${CATS.filter(k => k.id !== 'offers').map(k => `<optgroup label="${k.title}">${DATA.items.filter(i => i.cat === k.id).map(i => `<option value="${esc(i.id)}" ${F.itemId === i.id ? 'selected' : ''}>${esc(i.name)}${i.cat === 'half' ? ' — ' + esc((i.flavors || []).join('، ')) : ''}</option>`).join('')}</optgroup>`).join('')}</select></label></div>`;
+    }
+  } else {
+    const half = TAB === 'half', adds = TAB === 'extras';
+    h += `<div class="card"><label class="f"><span>الاسم</span><input class="in" id="name" value="${esc(F.name)}" placeholder="${half ? 'بيتزا نص متر' : adds ? 'مثلاً: صوص' : 'مثلاً: بيتزا باباروني'}"></label>`;
+    if (!adds) h += `<label class="f"><span>الاسم بالإنجليزي <small>(اختياري)</small></span><input class="in" id="en" dir="ltr" value="${esc(F.en)}"></label>`;
+    if (half) h += `<div class="f"><span>النكهات الثلاثة <small>(من اليمين لليسار)</small></span><div class="three">${[0, 1, 2].map(n => `<input class="in fl" list="flv" value="${esc((F.flavors || [])[n] || '')}" placeholder="نكهة ${n + 1}">`).join('')}</div><datalist id="flv">${Object.keys(FLAVORS).map(k => `<option value="${k}">`).join('')}</datalist></div>`;
+    if (!adds) h += `<label class="f" style="margin:0"><span>الوصف <small>(اختياري)</small></span><textarea class="in" id="desc">${esc(F.desc)}</textarea></label>`;
+    h += `</div>`;
+    // prices
+    const multi = hasVars(F);
+    h += `<div class="card"><h4>السعر</h4>`;
+    if (!adds) h += `<div class="seg" id="pmode"><button type="button" data-p="one" class="${multi ? '' : 'on'}">سعر واحد</button><button type="button" data-p="multi" class="${multi ? 'on' : ''}">أكثر من سعر</button></div>`;
+    if (multi && !adds) {
+      h += `<div id="vars">${F.vars.map((v, n) => `<div class="vrow"><input class="in n" placeholder="مثلاً: دجاج" value="${esc(v.n)}"><input class="in p num" inputmode="decimal" placeholder="د.ل" value="${esc(v.p)}"><button type="button" data-rm="${n}" aria-label="شيل">${ic.x}</button></div>`).join('')}</div>
+        <button type="button" class="btn sec full" id="addv">+ زيد نوع</button>`;
+    } else {
+      h += `<input class="in num" id="price" inputmode="decimal" value="${esc(F.price ?? '')}" placeholder="د.ل">`;
+    }
+    h += `</div>`;
+    h += imgBlock(F.img, false, half ? 'لو ما حطيتش صورة، تطلع بيتزا طويلة مركّبة من النكهات' : 'يفضّل PNG بخلفية شفافة');
+  }
+  h += `<div class="card"><label class="switch">يطلع في المنيو<input type="checkbox" id="shown" ${F.hidden ? '' : 'checked'}></label></div>`;
+  h += `<div class="mf"><button type="button" class="btn sec" id="cancel">إلغاء</button><button type="submit" class="btn pri" id="saveBtn">حفظ</button></div>`;
+  M.innerHTML = h;
+  bindForm(isNew);
+}
+
+function readForm() {
+  const v = id => M.querySelector('#' + id)?.value?.trim() ?? undefined;
+  const num = s => s === '' || s === undefined ? null : Number(String(s).replace(',', '.').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  if (TAB === 'offers') {
+    for (const k of ['tag', 'title', 'text', 'itemId']) { const x = v(k); if (x !== undefined) F[k] = x || (k === 'itemId' ? null : ''); }
+    if (M.querySelector('#price')) F.price = num(v('price'));
+  } else {
+    for (const k of ['name', 'en', 'desc']) { const x = v(k); if (x !== undefined) F[k] = x; }
+    if (M.querySelector('.fl')) F.flavors = [...M.querySelectorAll('.fl')].map(i => i.value.trim());
+    if (M.querySelector('#vars')) { F.vars = [...M.querySelectorAll('#vars .vrow')].map(r => ({ n: r.querySelector('.n').value.trim(), p: num(r.querySelector('.p').value.trim()) })); F.price = null; }
+    else if (M.querySelector('#price')) { F.price = num(v('price')); F.vars = null; }
+  }
+  F.hidden = !M.querySelector('#shown').checked;
+}
+
+function bindForm(isNew) {
+  M.querySelector('#mx').onclick = M.querySelector('#cancel').onclick = closeForm;
+  M.querySelector('#mode')?.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; readForm(); F.mode = b.dataset.m; renderForm(isNew); });
+  M.querySelector('#pmode')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b) return; readForm();
+    if (b.dataset.p === 'multi' && !hasVars(F)) F.vars = [{ n: '', p: F.price ?? '' }, { n: '', p: '' }];
+    if (b.dataset.p === 'one' && hasVars(F)) { F.price = F.vars[0]?.p ?? null; F.vars = null; }
+    renderForm(isNew);
+  });
+  M.querySelector('#addv')?.addEventListener('click', () => { readForm(); F.vars.push({ n: '', p: '' }); renderForm(isNew); M.querySelector('#vars .vrow:last-child .n').focus(); });
+  M.querySelector('#vars')?.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; readForm(); F.vars.splice(+b.dataset.rm, 1); if (!F.vars.length) { F.vars = null; } renderForm(isNew); });
+  M.querySelector('#file').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const p = M.querySelector('#prev'); p.textContent = 'لحظة…';
+    try { readForm(); F.img = await compress(f, TAB === 'offers' && F.mode === 'image' ? 1200 : 800); renderForm(isNew); }
+    catch (er) { toast(er.message, true); p.textContent = 'ما فيش صورة'; }
+  };
+  M.querySelector('#noimg').onclick = () => { readForm(); F.img = null; renderForm(isNew); };
+}
+
+M.onsubmit = async e => {
+  e.preventDefault(); readForm();
+  // التحقق
+  const off = TAB === 'offers';
+  let bad = '';
+  if (off) {
+    if (F.mode === 'image' && !F.img) bad = 'لازم تحط صورة للعرض';
+    if (F.mode !== 'image' && !F.title) bad = 'اكتب عنوان العرض';
+    if (F.price !== null && isNaN(F.price)) bad = 'السعر لازم يكون رقم';
+  } else {
+    if (!F.name) bad = 'اكتب اسم الصنف';
+    else if (TAB === 'half' && F.flavors.filter(Boolean).length < 1) bad = 'اكتب النكهات';
+    else if (hasVars(F)) { if (F.vars.some(v => !v.n || v.p === null || isNaN(v.p))) bad = 'كمّل اسم وسعر كل نوع (السعر رقم)'; }
+    else if (F.price === null || isNaN(F.price)) bad = 'اكتب السعر (رقم)';
+  }
+  if (bad) return toast(bad, true);
+  if (TAB === 'half') F.flavors = F.flavors.filter(Boolean);
+  const btn = M.querySelector('#saveBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  try { await put(col(), F); toast('تم الحفظ ✓'); closeForm(); drawTabs(); draw(); }
+  catch (er) { toast(errMsg(er), true); btn.disabled = false; btn.textContent = 'حفظ'; }
+};
+
+$('#add').onclick = () => openForm(null);
+</script>
+</body>
+</html>
