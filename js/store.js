@@ -85,6 +85,12 @@ export async function login(email, pass) {
   const { au, auth } = await firebase();
   await au.signInWithEmailAndPassword(auth, email, pass);
 }
+export async function resetPassword(email) {
+  if (MODE === 'local') return;
+  const { au, auth } = await firebase();
+  auth.languageCode = 'ar';
+  await au.sendPasswordResetEmail(auth, email);
+}
 export async function logout() {
   if (MODE === 'local') { sessionStorage.removeItem('sw-demo-in'); return; }
   const { au, auth } = await firebase();

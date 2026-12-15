@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#F64C04">
 <meta name="robots" content="noindex">
 <title>Slice &amp; Wing | لوحة التحكم</title>
-<link rel="icon" href="img/logo.webp">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="لوحة Slice &amp; Wing">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -133,6 +135,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
 #toast.bad{background:var(--red)}
 .spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.qrprev{width:100%;max-width:340px;margin:0 auto 14px;border-radius:18px;box-shadow:var(--shadow);background:#fff;aspect-ratio:4/5;display:grid;place-items:center}
+.qrprev img{width:100%;border-radius:18px}
+.urlbox{display:flex;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:8px 8px 8px 12px;box-shadow:var(--shadow);margin-bottom:12px}
+.urlbox code{flex:1;font-family:'Baloo Bhai 2',monospace;font-size:14px;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--brown)}
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--cream);z-index:100}
 #boot .spin{width:34px;height:34px;border-color:var(--cream2);border-top-color:var(--orange)}
 </style>
@@ -150,6 +156,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
     <label class="f" id="fPass"><span>كلمة السر</span><input class="in" type="password" id="pass" autocomplete="current-password" dir="ltr"></label>
     <div class="err" id="lerr"></div>
     <button class="btn pri full" id="lbtn" type="submit">دخول</button>
+    <button class="btn ghost full" id="forgot" type="button" style="margin-top:6px;font-size:13.5px">نسيت كلمة السر؟</button>
   </form>
 </section>
 
@@ -159,6 +166,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
     <div class="hd">
       <img src="img/logo.webp" alt="">
       <h1>لوحة التحكم<small id="who"></small></h1>
+      <button class="ib" id="qrBtn" title="QR كود المنيو" aria-label="QR كود المنيو">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v-3"/></svg>
+      </button>
       <a class="ib" href="./" target="_blank" title="افتح المنيو" aria-label="افتح المنيو">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
       </a>
@@ -495,6 +505,66 @@ M.onsubmit = async e => {
 };
 
 $('#add').onclick = () => openForm(null);
+
+/* ---------- نسيت كلمة السر ---------- */
+if (S.MODE === 'local') $('#forgot').classList.add('hide');
+$('#forgot').onclick = async () => {
+  const em = $('#email').value.trim();
+  if (!em) { $('#lerr').textContent = 'اكتب الإيميل فوق، وبعدين اضغط "نسيت كلمة السر؟"'; return; }
+  try { await S.resetPassword(em); $('#lerr').textContent = ''; toast('بعتنالك رسالة على الإيميل باش تغيّر كلمة السر ✓'); }
+  catch (er) { $('#lerr').textContent = errMsg(er); }
+};
+
+/* ---------- QR كود المنيو ---------- */
+const MENU_URL = new URL('./', location.href).href;
+let qrLib;
+const loadImg = src => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = src; });
+async function makeQR() {
+  if (!qrLib) qrLib = await new Promise((r, j) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; sc.onload = () => r(window.qrcode); sc.onerror = j; document.head.appendChild(sc); });
+  await Promise.all([document.fonts.load('900 64px Rubik'), document.fonts.load('700 34px "Baloo Bhai 2"')]);
+  const [logo, pat] = await Promise.all([loadImg('img/logo.webp'), loadImg('img/pattern.jpg')]);
+  const W = 1200, H = 1500, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  // الخلفية
+  c.fillStyle = '#FFF7EA'; c.fillRect(0, 0, W, H);
+  c.globalAlpha = .7; for (let x = 0; x < W; x += 520) for (let y = 0; y < H; y += 520) c.drawImage(pat, x, y, 520, 520 * pat.height / pat.width); c.globalAlpha = 1;
+  c.fillStyle = '#F64C04'; c.fillRect(0, 0, W, 18); c.fillRect(0, H - 18, W, 18);
+  // الشعار فوق
+  const lw = 330, lh = lw * logo.height / logo.width; c.drawImage(logo, (W - lw) / 2, 60, lw, lh);
+  // كرت الكود
+  const box = 800, bx = (W - box) / 2, by = 60 + lh + 40;
+  c.save(); c.shadowColor = 'rgba(155,44,11,.25)'; c.shadowBlur = 40; c.shadowOffsetY = 16;
+  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(bx, by, box, box, 48); c.fill(); c.restore();
+  const qr = qrLib(0, 'H'); qr.addData(MENU_URL); qr.make();
+  const n = qr.getModuleCount(), pad = 60, cell = (box - pad * 2) / n;
+  c.fillStyle = '#1D2B3E';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) c.fillRect(bx + pad + k * cell, by + pad + r * cell, cell + .6, cell + .6);
+  // الشعار في النص
+  const cs = (box - pad * 2) * .24, cx0 = bx + (box - cs) / 2, cy0 = by + (box - cs) / 2;
+  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(cx0 - 12, cy0 - 12, cs + 24, cs + 24, 26); c.fill();
+  const lh2 = cs * logo.height / logo.width; c.drawImage(logo, cx0, cy0 + (cs - lh2) / 2, cs, lh2);
+  // الكلام
+  c.direction = 'rtl'; c.textAlign = 'center';
+  c.fillStyle = '#9B2C0B'; c.font = '900 68px Rubik'; c.fillText('امسح الكود وشوف المنيو', W / 2, by + box + 120);
+  c.direction = 'ltr'; c.fillStyle = '#F64C04'; c.font = '700 36px "Baloo Bhai 2"'; c.fillText(MENU_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, by + box + 185);
+  return cv;
+}
+$('#qrBtn').onclick = async () => {
+  M.innerHTML = `<div class="mh"><h2>QR كود المنيو</h2><button type="button" class="ib" id="mx" aria-label="سكّر">${ic.x}</button></div>
+    <div class="qrprev" id="qrp"><div class="spin" style="border-color:var(--cream2);border-top-color:var(--orange);width:30px;height:30px"></div></div>
+    <div class="urlbox"><code>${esc(MENU_URL)}</code><button type="button" class="btn sec" id="copy" style="padding:8px 14px">نسخ الرابط</button></div>
+    <p class="hint" style="margin:0 2px 12px">الكود هذا يفتح المنيو على طول. نزّله وحطه على الطاولات ولا الباب ولا المنشورات. أي تعديل تديره في المنيو يطلع للزباين من غير ما تبدّل الكود.</p>
+    <div class="mf"><button type="button" class="btn sec" id="cancel">سكّر</button><a class="btn pri" id="dl" download="slicewing-menu-qr.png" style="flex:1;text-decoration:none;pointer-events:none;opacity:.6">تنزيل الصورة</a></div>`;
+  M.classList.add('open'); OV.classList.add('open'); document.body.style.overflow = 'hidden';
+  M.querySelector('#mx').onclick = M.querySelector('#cancel').onclick = closeForm;
+  M.querySelector('#copy').onclick = async () => { try { await navigator.clipboard.writeText(MENU_URL); toast('تم نسخ الرابط ✓'); } catch (e) { toast(MENU_URL); } };
+  try {
+    const cv = await makeQR(), url = cv.toDataURL('image/png');
+    M.querySelector('#qrp').innerHTML = `<img src="${url}" alt="QR">`;
+    const a = M.querySelector('#dl'); a.href = url; a.style.pointerEvents = ''; a.style.opacity = '';
+  } catch (e) { M.querySelector('#qrp').textContent = 'ما قدرناش نديروا الكود، تأكد من النت وعاود'; }
+};
+
 </script>
 </body>
 </html>
