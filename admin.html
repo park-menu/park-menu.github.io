@@ -194,7 +194,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
 <div id="toast"></div>
 
 <script type="module">
-import { CATS, FLAVORS } from './js/data.js';
+import { CATS, FLAVORS, DEFAULT_ITEMS, DEFAULT_OFFERS } from './js/data.js';
 import { ICONS } from './js/icons.js';
 import * as S from './js/store.js';
 
@@ -376,13 +376,21 @@ function closeForm() { M.classList.remove('open'); OV.classList.remove('open'); 
 OV.onclick = closeForm;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeForm(); });
 
+/* the picture this item had in the original menu (null = not an original item) */
+function origImg() {
+  if (!F || !F.id) return null;
+  const d = (TAB === 'offers' ? DEFAULT_OFFERS : DEFAULT_ITEMS).find(x => x.id === F.id);
+  return d ? (d.img || '') : null;
+}
 function imgBlock(src, wide, note) {
+  const o = origImg(), canRestore = o !== null && (src || '') !== o;
   return `<div class="card"><h4>الصورة ${note ? `<small style="font-weight:500;color:var(--muted)">— ${note}</small>` : ''}</h4>
     <div class="imgbox ${wide ? 'col' : ''}">
       <div class="imgprev ${wide ? 'wide' : ''} ${src ? 'has' : ''}" id="prev" style="${src ? `background-image:url('${esc(src)}')` : ''}">${src ? '' : 'ما فيش صورة'}</div>
       <div class="imgbtns">
         <label class="btn sec"><input type="file" accept="image/*" id="file" hidden>${src ? 'بدّل الصورة' : 'اختار صورة'}</label>
         <button type="button" class="btn ghost" id="noimg" ${src ? '' : 'hidden'}>حذف الصورة</button>
+        <button type="button" class="btn ghost" id="origimg" ${canRestore ? '' : 'hidden'}>رجّع الصورة الأصلية</button>
       </div>
     </div></div>`;
 }
@@ -480,6 +488,8 @@ function bindForm(isNew) {
     catch (er) { toast(er.message, true); p.textContent = 'ما فيش صورة'; }
   };
   M.querySelector('#noimg').onclick = () => { readForm(); F.img = null; renderForm(isNew); };
+  const ob = M.querySelector('#origimg');
+  if (ob) ob.onclick = () => { readForm(); F.img = origImg() || null; renderForm(isNew); toast('رجعت الصورة الأصلية، اضغط حفظ ✓'); };
 }
 
 M.onsubmit = async e => {
