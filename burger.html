@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برجر هاوس | المنيو</title>
+<meta name="description" content="منيو برجر هاوس: برجر، راب، سندوتشات، وجبات وفرايز.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://slicewing.github.io/menu/burger.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://slicewing.github.io/menu/burger.html">
+<meta property="og:title" content="برجر هاوس | المنيو">
+<meta property="og:image" content="https://slicewing.github.io/menu/img/bh/logo-round.png">
+<link rel="icon" type="image/png" href="img/bh/logo-round.png">
+<link rel="apple-touch-icon" href="img/bh/logo-round.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0B;--card:#151515;--line:#262626;--muted:#9A9A9A;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Rubik',system-ui,sans-serif;background:var(--bg);color:var(--w);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/bh/pattern.webp) center/420px auto repeat;opacity:.55}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ic{display:inline-block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:0 0 auto}
+
+/* loader */
+#ld{position:fixed;inset:0;z-index:100;background:#0B0B0B;display:grid;place-items:center;transition:opacity .5s .1s,visibility .6s}
+#ld img{width:130px;animation:pop .9s cubic-bezier(.2,.9,.2,1.2) both}
+#ld.out{opacity:0;visibility:hidden}
+@keyframes pop{from{transform:scale(.5) rotate(-25deg);opacity:0}}
+
+/* hero */
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 22px 54px;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:0;z-index:-2;background:url(img/bh/p-build.webp) center 35%/cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,11,.55) 0%,rgba(11,11,11,.25) 30%,rgba(11,11,11,.85) 68%,#0B0B0B 100%)}
+.top{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline:16px;display:flex;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);color:#fff;text-decoration:none}
+.hero .logo{width:min(46vw,190px);filter:drop-shadow(0 18px 40px rgba(0,0,0,.6));opacity:0;animation:rise 1s .9s cubic-bezier(.2,.9,.2,1) forwards}
+.hero h1{font-size:clamp(34px,10vw,46px);font-weight:900;margin-top:18px;line-height:1.1;opacity:0;animation:rise .9s 1.05s cubic-bezier(.2,.9,.2,1) forwards}
+.hero p{color:#cfcfcf;font-size:14.5px;margin-top:8px;opacity:0;animation:rise .9s 1.15s cubic-bezier(.2,.9,.2,1) forwards}
+.cta{margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0B0B0B;font-weight:800;font-size:16px;padding:14px 26px;border-radius:99px;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:0;animation:rise .9s 1.25s cubic-bezier(.2,.9,.2,1) forwards}
+.cta svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* marquee */
+.mq{background:#fff;color:#0B0B0B;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:900;font-size:15px;letter-spacing:2px;direction:ltr;transform:rotate(-2deg);margin:4px -10px 0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.mq div{display:inline-block;animation:mq 26s linear infinite}
+.mq span{margin:0 14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sticky nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-top:26px}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px 6px}
+.bar img{width:38px;height:38px}
+.bar b{font-size:17px;font-weight:800;flex:1}
+.sbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1d1d1d;border:1px solid var(--line)}
+.sbtn svg{width:18px;height:18px}
+.search{display:none;padding:0 16px 8px}
+.search.on{display:block}
+.search input{width:100%;font:inherit;font-size:15px;color:#fff;background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:11px 14px;outline:none}
+.search input:focus{border-color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;border:1px solid #333;background:#141414;color:#e6e6e6;font-size:14px;font-weight:700;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.chip .ic{width:18px;height:18px}
+.chip.on{background:#fff;color:#0B0B0B;border-color:#fff}
+
+/* sections */
+main{max-width:640px;margin:0 auto;padding:8px 16px 30px}
+.sec{padding-top:30px;scroll-margin-top:118px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh .box{width:50px;height:50px;border-radius:16px;background:#fff;color:#0B0B0B;display:grid;place-items:center;transform:rotate(-4deg)}
+.sh .box .ic{width:30px;height:30px}
+.sh h2{font-size:25px;font-weight:900;line-height:1.1}
+.sh small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:3px}
+.ban{position:relative;height:170px;border-radius:24px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}
+.ban img{position:absolute;left:0;width:100%;height:135%;top:-17%;object-fit:cover;will-change:transform}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,11,.55),transparent 55%)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.hd{display:flex;justify-content:flex-end;gap:6px;padding:10px 14px 4px;color:var(--muted);font-size:12px;font-weight:700}
+.hd span,.pr{width:52px;text-align:center;flex:0 0 auto}
+.it{display:flex;align-items:center;gap:10px;padding:13px 14px;border-top:1px solid var(--line)}
+.hd+.it,.card>.it:first-child{border-top:0}
+.it .ic{width:24px;height:24px;color:#6d6d6d}
+.it .n{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.3}
+.tag{display:inline-block;font-size:11px;font-weight:800;background:#fff;color:#0B0B0B;border-radius:6px;padding:2px 6px;margin-right:8px;direction:ltr;vertical-align:2px}
+.prs{display:flex;gap:6px}
+.pr{font-size:19px;font-weight:800;line-height:1}
+.pr small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:4px}
+.pr.d{background:#fff;color:#0B0B0B;border-radius:12px;padding:6px 0}
+.pr.d small{color:#555}
+.pr.na{color:#444;font-size:16px}
+.it.pic{padding:12px 14px}
+.it .ph,.tile .ph{flex:0 0 auto;width:80px;height:80px;border-radius:16px;overflow:hidden;background:#222;border:1px solid #2e2e2e}
+.it .ph img,.tile .ph img{width:100%;height:100%;object-fit:cover}
+.it.pic .n{font-size:17px}
+.tile .ph{width:100%;height:auto;aspect-ratio:1;margin-bottom:8px}
+.vs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vs span{font-size:12px;font-weight:700;border:1px solid #3a3a3a;border-radius:99px;padding:3px 10px;color:#ddd}
+.vs b{color:#fff}
+.tile .vs{justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 8px;text-align:center}
+.tile .ic{width:30px;height:30px;color:#fff;margin-bottom:8px}
+.tile .n{font-size:14.5px;font-weight:700}
+.tile .pr{width:auto;margin-top:8px;font-size:20px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.none{display:none;text-align:center;color:var(--muted);padding:40px 0}
+
+footer{margin-top:30px;background:#fff;color:#0B0B0B;border-radius:34px 34px 0 0;text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom))}
+footer img{width:200px}
+footer p{font-size:13px;color:#555;margin:14px 0}
+footer .pill{background:#0B0B0B;color:#fff;border-color:#0B0B0B}
+#up{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:16px;z-index:30;width:46px;height:46px;border-radius:50%;background:#fff;color:#0B0B0B;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.5);opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+#up.on{opacity:1;transform:none;pointer-events:auto}
+#up svg{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero *{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="ld"><img src="img/bh/logo-round.png" alt=""></div>
+
+<header class="hero">
+  <div class="ph"></div>
+  <div class="top"><a class="pill" href="./">→ كل المطاعم</a></div>
+  <img class="logo" src="img/bh/logo-round.png" alt="Burger House">
+  <h1>برجر هاوس</h1>
+  <p>برجر • راب • سندوتشات • وجبات</p>
+  <a class="cta" href="#burger">شوف المنيو <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mqt"></div></div>
+
+<nav class="nav">
+  <div class="bar">
+    <img src="img/bh/logo-round.png" alt="">
+    <b>المنيو</b>
+    <button class="sbtn" id="sbtn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </div>
+  <div class="search" id="sbox"><input id="q" type="search" placeholder="دوّر على صنف…" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+</nav>
+
+<main id="menu"></main>
+<p class="none" id="none">ما لقيناش صنف بالاسم هذا</p>
+
+<footer>
+  <img src="img/bh/logo-wide.png" alt="Burger House">
+  <p>الأسعار بالدينار الليبي</p>
+  <a class="pill" href="./">→ كل المطاعم</a>
+</footer>
+
+<button id="up" aria-label="لفوق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script type="module">
+import { BH_SECTIONS } from './js/burger-data.js';
+import { loadItems } from './js/store.js';
+import { defaultItems } from './js/rest.js';
+const $ = s => document.querySelector(s);
+const icon = n => `<i class="ic" style="--m:url(img/bh/i-${n}.png)"></i>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// marquee text (from the logo)
+$('#mqt').innerHTML = Array(2).fill(Array(6).fill('<span>BURGER HOUSE</span><span>•</span><span>FAST FOOD</span><span>•</span>').join('')).join('');
+
+// items: from the database; if that fails, the printed menu
+const has = p => p !== null && p !== undefined && p !== '';
+const timeout = new Promise(r => setTimeout(() => r(null), 6000));
+const loaded = await Promise.race([loadItems('bh').catch(e => { console.warn('menu load failed, using default', e); return null; }), timeout]);
+const ITEMS = (loaded ? loaded.items : defaultItems('bh')).filter(i => !i.hidden);
+const inCat = c => ITEMS.filter(i => i.cat === c).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+const SECS = BH_SECTIONS.map(s => ({ ...s, list: inCat(s.id) })).filter(s => s.list.length);
+const pr = (p, cls = '') => `<div class="pr ${cls}">${esc(p)}<small>د.ل</small></div>`;
+const pills = v => v && v.length ? `<div class="vs">${v.map(x => `<span>${esc(x.n)} <b>${esc(x.p)}</b></span>`).join('')}</div>` : '';
+
+// chips + sections
+$('#chips').innerHTML = SECS.map(s => `<a class="chip" href="#${s.id}" data-id="${s.id}">${icon(s.icon)}${s.name}</a>`).join('');
+$('#menu').innerHTML = SECS.map(s => {
+  const head = `<div class="sh rv"><div class="box">${icon(s.icon)}</div><div><h2>${s.name}</h2>${s.note ? `<small>${s.note}</small>` : ''}</div></div>`;
+  const ban = s.photo ? `<div class="ban rv"><img src="${s.photo}" alt="" loading="lazy"></div>` : '';
+  let body;
+  if (s.chips) {
+    body = `<div class="grid">${s.list.map(i => `<div class="tile rv ${i.img ? 'pic' : ''}" data-n="${esc(i.name)}">${i.img ? `<div class="ph"><img src="${esc(i.img)}" alt="" loading="lazy"></div>` : icon(s.icon)}<div class="n">${esc(i.name)}</div>${has(i.price) ? pr(i.price) : ''}${pills(i.vars)}</div>`).join('')}</div>`;
+  } else {
+    const first = s.list.find(i => i.vars && i.vars.length);
+    const dbl = !!first;
+    const hd = dbl ? `<div class="hd"><span>عادي</span><span>${esc(first.vars[0].n)}</span></div>` : '';
+    body = `<div class="card rv">${hd}${s.list.map(i => {
+      const v = i.vars || [];
+      const prs = (has(i.price) ? pr(i.price) : `<div class="pr na">—</div>`) + (dbl ? (v[0] ? pr(v[0].p, 'd') : `<div class="pr na">—</div>`) : '');
+      const media = i.img ? `<div class="ph"><img src="${esc(i.img)}" alt="" loading="lazy"></div>` : icon(s.icon);
+      return `<div class="it ${i.img ? 'pic' : ''}" data-n="${esc(i.name)}">${media}<div class="n">${esc(i.name)}${i.tag ? `<span class="tag">${esc(i.tag)}</span>` : ''}${pills(dbl ? v.slice(1) : v)}</div><div class="prs">${prs}</div></div>`;
+    }).join('')}</div>`;
+  }
+  return `<section class="sec" id="${s.id}" data-s>${head}${ban}${body}</section>`;
+}).join('');
+
+// loader
+const hideLd = () => setTimeout(() => $('#ld').classList.add('out'), 650);
+if (document.readyState === 'complete') hideLd(); else addEventListener('load', hideLd);
+setTimeout(() => $('#ld').classList.add('out'), 2500);
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (el.classList.contains('tile') ? (i % 3) * 70 : 0) + 'ms'; io.observe(el); });
+
+// active chip follows scroll
+const chips = [...document.querySelectorAll('.chip')];
+const secs = [...document.querySelectorAll('[data-s]')];
+function spy() {
+  let cur = secs[0];
+  for (const s of secs) if (s.style.display !== 'none' && s.getBoundingClientRect().top < 160) cur = s;
+  chips.forEach(c => {
+    const on = c.dataset.id === cur.id;
+    if (on && !c.classList.contains('on')) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    c.classList.toggle('on', on);
+  });
+}
+// gentle parallax on section photos
+const bans = [...document.querySelectorAll('.ban img')];
+function par() { for (const b of bans) { const r = b.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) b.style.transform = `translateY(${((r.top + r.height / 2 - innerHeight / 2) * -0.08).toFixed(1)}px)`; } }
+let tick = false;
+addEventListener('scroll', () => {
+  if (tick) return; tick = true;
+  requestAnimationFrame(() => { spy(); par(); $('#up').classList.toggle('on', scrollY > innerHeight); tick = false; });
+}, { passive: true });
+spy(); par();
+$('#up').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+// search
+const norm = s => s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ًٌٍَُِّْـ]/g, '').toLowerCase().trim();
+$('#sbtn').onclick = () => { const b = $('#sbox'); b.classList.toggle('on'); if (b.classList.contains('on')) $('#q').focus(); else { $('#q').value = ''; filter(); } };
+function filter() {
+  const q = norm($('#q').value); let any = false;
+  for (const s of secs) {
+    let n = 0;
+    s.querySelectorAll('[data-n]').forEach(el => { const ok = !q || norm(el.dataset.n).includes(q); el.style.display = ok ? '' : 'none'; if (ok) n++; });
+    s.style.display = n ? '' : 'none'; if (n) any = true;
+    s.querySelectorAll('.ban,.hd').forEach(el => el.style.display = q ? 'none' : '');
+    s.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  }
+  $('#none').style.display = any ? 'none' : 'block';
+  chips.forEach(c => c.style.display = document.getElementById(c.dataset.id).style.display === 'none' ? 'none' : '');
+}
+$('#q').addEventListener('input', filter);
+</script>
+</body>
+</html>

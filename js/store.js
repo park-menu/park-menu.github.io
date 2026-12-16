@@ -1,8 +1,11 @@
 /* طبقة التخزين: Firebase لو الإعدادات موجودة، وإلا وضع تجريبي في المتصفح */
 import { firebaseConfig } from './firebase-config.js';
 import { DEFAULT_ITEMS, DEFAULT_OFFERS } from './data.js';
+import { REST, defaultItems } from './rest.js';
 
-export const MODE = firebaseConfig ? 'firebase' : 'local';
+// ?demo في الرابط = وضع تجريبي (للتجربة بس، ما يلمسش قاعدة البيانات)
+const DEMO = new URLSearchParams(location.search).has('demo');
+export const MODE = firebaseConfig && !DEMO ? 'firebase' : 'local';
 const V = '10.12.2';
 const LS = 'sw-menu-demo';
 let fb = null;
@@ -23,19 +26,42 @@ const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 const clone = x => JSON.parse(JSON.stringify(x));
 
 /* ---------- القراءة ---------- */
+const COLS = ['items', 'offers', 'bm_items', 'bh_items'];
+function defaultsFor(col) {
+  if (col === 'items') return DEFAULT_ITEMS;
+  if (col === 'offers') return DEFAULT_OFFERS;
+  if (col === 'bm_items') return defaultItems('bm');
+  if (col === 'bh_items') return defaultItems('bh');
+  return [];
+}
 function localData() {
-  try { const d = JSON.parse(localStorage.getItem(LS)); if (d && d.items) return d; } catch (e) {}
-  return { items: clone(DEFAULT_ITEMS), offers: clone(DEFAULT_OFFERS) };
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
+  if (!d || typeof d !== 'object') d = {};
+  for (const c of COLS) if (!Array.isArray(d[c])) d[c] = clone(defaultsFor(c));
+  return d;
+}
+
+/* يقرا مجموعة وحدة. لو فاضية في قاعدة البيانات يرجّع الأصناف الأساسية و seeded = false */
+async function loadCol(col) {
+  if (MODE === 'local') return { list: localData()[col].sort(byOrder), seeded: true };
+  const { fs, db } = await firebase();
+  const snap = await fs.getDocs(fs.collection(db, col));
+  const list = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+  if (!list.length) return { list: clone(defaultsFor(col)), seeded: false };
+  return { list: list.sort(byOrder), seeded: true };
 }
 
 export async function loadMenu() {
-  if (MODE === 'local') { const d = localData(); return { items: d.items.sort(byOrder), offers: d.offers.sort(byOrder), seeded: true }; }
-  const { fs, db } = await firebase();
-  const [it, of] = await Promise.all([fs.getDocs(fs.collection(db, 'items')), fs.getDocs(fs.collection(db, 'offers'))]);
-  const items = it.docs.map(d => ({ ...d.data(), id: d.id }));
-  const offers = of.docs.map(d => ({ ...d.data(), id: d.id }));
-  if (!items.length) return { items: clone(DEFAULT_ITEMS), offers: clone(DEFAULT_OFFERS), seeded: false };
-  return { items: items.sort(byOrder), offers: offers.sort(byOrder), seeded: true };
+  const [it, of] = await Promise.all([loadCol('items'), loadCol('offers')]);
+  if (!it.seeded) return { items: clone(DEFAULT_ITEMS), offers: clone(DEFAULT_OFFERS), seeded: false };
+  return { items: it.list, offers: of.list, seeded: true };
+}
+
+/* أصناف بيلاميا (bm) ولا برجر هاوس (bh) */
+export async function loadItems(r) {
+  const { list, seeded } = await loadCol(REST[r].col);
+  return { items: list, seeded };
 }
 
 /* ---------- الكتابة (لوحة التحكم) ---------- */
@@ -63,12 +89,16 @@ export async function remove(col, id) {
 }
 
 /* أول مرة: ننقلوا المنيو الأساسي لقاعدة البيانات */
-export async function seed() {
+export async function seed(r = 'sw') {
   if (MODE === 'local') return;
   const { fs, db } = await firebase();
   const b = fs.writeBatch(db);
-  DEFAULT_ITEMS.forEach(({ id, ...x }) => b.set(fs.doc(db, 'items', id), x));
-  DEFAULT_OFFERS.forEach(({ id, ...x }) => b.set(fs.doc(db, 'offers', id), x));
+  if (r === 'sw') {
+    DEFAULT_ITEMS.forEach(({ id, ...x }) => b.set(fs.doc(db, 'items', id), x));
+    DEFAULT_OFFERS.forEach(({ id, ...x }) => b.set(fs.doc(db, 'offers', id), x));
+  } else {
+    defaultItems(r).forEach(({ id, ...x }) => b.set(fs.doc(db, REST[r].col, id), x));
+  }
   await b.commit();
 }
 

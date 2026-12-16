@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F64C04">
+<meta name="theme-color" content="#F5F4F8">
 <meta name="robots" content="noindex">
 <title>Slice &amp; Wing | لوحة التحكم</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -13,7 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--orange:#F64C04;--orange2:#FF7A1A;--yellow:#FFC20E;--cream:#FFF7EA;--cream2:#FCEBD0;--ink:#3B1A0B;--brown:#9B2C0B;--muted:#8A6A55;--line:#F0DCC0;--red:#D92D20;--green:#16A34A;--shadow:0 10px 26px -14px rgba(155,44,11,.35)}
+:root{--yellow:#FFC20E;--red:#D92D20;--green:#16A34A;
+  --orange:#26223A;--orange2:#4A4466;--cream:#F5F4F8;--cream2:#ECEAF2;--ink:#1F1A2E;--brown:#26223A;--muted:#6F6A80;--line:#E2DFEA;--sh:38,34,58;--ac:38,34,58}
+body[data-r=sw]{--orange:#F64C04;--orange2:#FF7A1A;--cream:#FFF7EA;--cream2:#FCEBD0;--ink:#3B1A0B;--brown:#9B2C0B;--muted:#8A6A55;--line:#F0DCC0;--sh:155,44,11;--ac:246,76,4}
+body[data-r=bm]{--orange:#706EB2;--orange2:#8E8BD0;--cream:#F6F5FC;--cream2:#ECEBF8;--ink:#2E2B55;--brown:#4E4B8C;--muted:#7D7AA6;--line:#DEDCF2;--sh:78,75,140;--ac:112,110,178}
+body[data-r=bh]{--orange:#0B0B0B;--orange2:#3A3A3A;--cream:#F4F4F4;--cream2:#E8E8E8;--ink:#0B0B0B;--brown:#0B0B0B;--muted:#6B6B6B;--line:#DCDCDC;--sh:0,0,0;--ac:0,0,0}
+body{--shadow:0 10px 26px -14px rgba(var(--sh),.35)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Rubik',system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
 .num{font-family:'Baloo Bhai 2','Rubik',sans-serif}
@@ -24,20 +29,23 @@ img{display:block;max-width:100%}
 .hide{display:none!important}
 
 /* login */
-#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,#FF7A1A,#F64C04 60%,#C93A00)}
-.lbox{width:100%;max-width:360px;background:#fff;border-radius:28px;padding:26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);text-align:center}
-.lbox img{width:120px;margin:-70px auto 10px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25))}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 40% at 100% 0%,rgba(246,76,4,.10),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(112,110,178,.14),transparent 70%),linear-gradient(180deg,#FAF9FC,#EFEDF4)}
+.lbox{width:100%;max-width:360px;background:#fff;border-radius:28px;padding:26px 22px;box-shadow:0 30px 60px -24px rgba(38,34,58,.35);text-align:center}
+.logos{display:flex;justify-content:center;align-items:center;gap:12px;margin:-64px auto 14px}
+.logos span{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;box-shadow:0 14px 26px -12px rgba(38,34,58,.45);overflow:hidden}
+.logos span:nth-child(2){width:88px;height:88px;transform:translateY(-6px)}
+.logos img{max-width:86%;max-height:86%}
 .lbox h1{font-weight:900;font-size:22px;color:var(--brown);margin-bottom:16px}
 
 /* fields */
 .f{display:block;text-align:right;margin-bottom:12px}
 .f>span{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--brown)}
 .f>span small{font-weight:500;color:var(--muted)}
-.in{width:100%;border:1.5px solid var(--line);background:#FFFCF7;border-radius:14px;padding:12px 14px;font-size:16px;outline:0;transition:.2s}
-.in:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(246,76,4,.12)}
+.in{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-size:16px;outline:0;transition:.2s}
+.in:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(var(--ac),.12)}
 textarea.in{min-height:84px;resize:vertical;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:800;font-size:15px;transition:.2s}
-.btn.pri{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff;box-shadow:0 10px 20px -10px rgba(246,76,4,.9)}
+.btn.pri{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff;box-shadow:0 10px 20px -10px rgba(var(--ac),.9)}
 .btn.sec{background:var(--cream2);color:var(--brown)}
 .btn.ghost{color:var(--muted)}
 .btn.danger{background:#FDECEA;color:var(--red)}
@@ -47,15 +55,15 @@ textarea.in{min-height:84px;resize:vertical;line-height:1.6}
 .err{color:var(--red);font-size:13px;font-weight:600;min-height:18px;margin:4px 0 10px}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.hd{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px}
-.hd img{height:40px}
-.hd h1{font-weight:900;font-size:17px;color:var(--brown);flex:1}
-.hd h1 small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
-.ib{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);color:var(--brown)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--cream) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px}
+.hd img{height:36px;max-width:64px;object-fit:contain}
+.hd h1{font-weight:900;font-size:15.5px;color:var(--brown);flex:1;min-width:0;white-space:nowrap}
+.hd h1 small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.ib{width:38px;height:38px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);color:var(--brown)}
 .tabs{max-width:720px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:99px;background:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 12px -8px rgba(155,44,11,.4)}
+.tab{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:99px;background:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 12px -8px rgba(var(--sh),.4)}
 .tab svg{width:19px;height:19px;color:var(--orange)}
 .tab b{font-family:'Baloo Bhai 2';font-size:12px;background:var(--cream2);border-radius:99px;padding:0 7px;color:var(--brown)}
 .tab.on{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff}
@@ -91,10 +99,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
 .mv button[disabled]{opacity:.25}
 .empty{text-align:center;color:var(--muted);padding:40px 10px;font-weight:600}
 
-.fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;padding:14px 26px;border-radius:99px;font-size:16px}
+.fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;padding:14px 26px;border-radius:99px;font-size:16px;white-space:nowrap}
 
 /* modal */
-#ov{position:fixed;inset:0;background:rgba(40,15,4,.5);z-index:40;opacity:0;pointer-events:none;transition:.3s}
+#ov{position:fixed;inset:0;background:rgba(20,16,30,.5);z-index:40;opacity:0;pointer-events:none;transition:.3s}
 #ov.open{opacity:1;pointer-events:auto}
 #modal{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:620px;margin:0 auto;max-height:94vh;overflow-y:auto;background:var(--cream);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
 #modal.open{transform:none}
@@ -116,14 +124,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
 
 .seg{display:flex;background:var(--cream2);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
 .seg button{flex:1;padding:10px 6px;border-radius:11px;font-weight:700;font-size:14px;color:var(--brown)}
-.seg button.on{background:#fff;color:var(--orange);box-shadow:0 4px 10px -6px rgba(155,44,11,.5)}
+.seg button.on{background:#fff;color:var(--orange);box-shadow:0 4px 10px -6px rgba(var(--sh),.5)}
 .vrow{display:flex;gap:8px;margin-bottom:8px;align-items:center}
 .vrow .in{padding:10px 12px}
 .vrow .n{flex:1.4}.vrow .p{flex:1}
 .vrow button{width:38px;height:38px;border-radius:10px;background:#FDECEA;color:var(--red);flex:none;display:grid;place-items:center}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .switch{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:14px}
-.switch input{appearance:none;width:50px;height:30px;border-radius:99px;background:#E5D5C0;position:relative;transition:.25s;flex:none;cursor:pointer}
+.switch input{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:.25s;flex:none;cursor:pointer}
 .switch input::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:.25s}
 .switch input:checked{background:var(--green)}
 .switch input:checked::after{right:23px}
@@ -139,6 +147,25 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
 .qrprev img{width:100%;border-radius:18px}
 .urlbox{display:flex;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:8px 8px 8px 12px;box-shadow:var(--shadow);margin-bottom:12px}
 .urlbox code{flex:1;font-family:'Baloo Bhai 2',monospace;font-size:14px;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--brown)}
+/* picker */
+#pick{min-height:100vh;padding:calc(30px + env(safe-area-inset-top)) 16px 30px;background:radial-gradient(60% 40% at 100% 0%,rgba(246,76,4,.10),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(112,110,178,.14),transparent 70%),linear-gradient(180deg,#FAF9FC,#EFEDF4)}
+.pk{max-width:440px;margin:0 auto}
+.pk h1{color:var(--ink);font-weight:900;font-size:24px;text-align:center}
+.pk p{color:var(--muted);text-align:center;font-size:14px;margin:6px 0 22px}
+.pk button.r{width:100%;display:flex;align-items:center;gap:14px;background:#fff;border-radius:24px;padding:14px;margin-bottom:14px;box-shadow:0 18px 36px -22px rgba(38,34,58,.5);text-align:right;border:1px solid #ECEAF2;transition:transform .2s}
+.pk button.r:active{transform:scale(.97)}
+.pk .lg{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;flex:none;overflow:hidden}
+.pk .lg img{max-width:88%;max-height:88%}
+.pk .r b{display:block;font-size:19px;font-weight:900}
+.pk .r small{color:var(--muted);font-size:12.5px}
+.pk .r .go{margin-inline-start:auto;color:var(--orange)}
+.pk .qa{border:1.5px dashed #CFCBDB;box-shadow:none;background:rgba(255,255,255,.7)}
+.pk .out{display:block;margin:10px auto 0;color:var(--muted);font-weight:700}
+.th svg{width:36px;height:36px;color:var(--orange)}
+.mk{display:inline-block;width:19px;height:19px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none}
+.th .mk{width:34px;height:34px;color:var(--ink)}
+.tab .mk{color:var(--orange)}.tab.on .mk{color:#fff}
+.inf .tg{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--ink);color:#fff;margin-inline-start:4px;vertical-align:middle;direction:ltr}
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--cream);z-index:100}
 #boot .spin{width:34px;height:34px;border-color:var(--cream2);border-top-color:var(--orange)}
 </style>
@@ -149,7 +176,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
 <!-- ===== الدخول ===== -->
 <section id="login" class="hide">
   <form class="lbox" id="lform">
-    <img src="img/logo.webp" alt="Slice &amp; Wing">
+    <div class="logos"><span style="background:#F1F0FB"><img src="img/bm/logo.png" alt="Bellamia"></span><span style="background:#FFF7EA"><img src="img/logo.webp" alt="Slice &amp; Wing"></span><span style="background:#0B0B0B"><img src="img/bh/logo-round.png" alt="Burger House"></span></div>
     <h1>لوحة التحكم</h1>
     <div id="demoNote" class="banner demo hide" style="margin:0 0 14px;text-align:right">وضع تجريبي: Firebase مش مربوط لتوا، والتعديلات تتحفظ في هذا الجهاز بس.</div>
     <label class="f" id="fEmail"><span>الإيميل</span><input class="in" type="email" id="email" autocomplete="username" dir="ltr"></label>
@@ -160,16 +187,32 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
   </form>
 </section>
 
+<!-- ===== اختيار المطعم ===== -->
+<section id="pick" class="hide">
+  <div class="pk">
+    <h1>وين تبي تعدّل؟</h1>
+    <p>اختار المطعم اللي تبي تعدّل في المنيو متاعه</p>
+    <button class="r" data-r="sw"><span class="lg" style="background:#FFF7EA"><img src="img/logo.webp" alt=""></span><span><b>Slice &amp; Wing</b><small>بيتزا • كنتاكي • معجنات • العروض</small></span><svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="r" data-r="bm"><span class="lg" style="background:#F1F0FB"><img src="img/bm/logo.png" alt=""></span><span><b>بيلاميا</b><small>شتاء بيلاميا • قهوة • كريب • ميلك شيك</small></span><svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="r" data-r="bh"><span class="lg" style="background:#0B0B0B"><img src="img/bh/logo-round.png" alt=""></span><span><b>برجر هاوس</b><small>برجر • راب • سندوتشات • وجبات</small></span><svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="r qa" id="qrAll" type="button"><span class="lg" style="background:var(--ink);color:#fff"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v-3"/></svg></span><span><b>QR كود للثلاث مطاعم</b><small>كود واحد يفتح صفحة الاختيار، والزبون يختار المطعم</small></span></button>
+    <button class="out" id="out2" type="button">خروج</button>
+  </div>
+</section>
+
 <!-- ===== اللوحة ===== -->
 <section id="app" class="hide">
   <header>
     <div class="hd">
-      <img src="img/logo.webp" alt="">
+      <button class="ib" id="sw" title="بدّل المطعم" aria-label="بدّل المطعم">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <img src="img/logo.webp" alt="" id="hlogo">
       <h1>لوحة التحكم<small id="who"></small></h1>
       <button class="ib" id="qrBtn" title="QR كود المنيو" aria-label="QR كود المنيو">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v-3"/></svg>
       </button>
-      <a class="ib" href="./" target="_blank" title="افتح المنيو" aria-label="افتح المنيو">
+      <a class="ib" id="openMenu" href="slicewing.html" target="_blank" title="افتح المنيو" aria-label="افتح المنيو">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
       </a>
       <button class="ib" id="out" title="خروج" aria-label="خروج">
@@ -197,6 +240,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.92);backdro
 import { CATS, FLAVORS, DEFAULT_ITEMS, DEFAULT_OFFERS } from './js/data.js';
 import { ICONS } from './js/icons.js';
 import * as S from './js/store.js';
+import { REST, defaultItems } from './js/rest.js';
+import { BM_ICONS } from './js/bm-icons.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -210,12 +255,26 @@ const ic = {
   x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
 };
 
-let DATA = { items: [], offers: [] }, TAB = 'offers', seeded = true;
-const catOf = id => CATS.find(c => c.id === id);
-const col = () => TAB === 'offers' ? 'offers' : 'items';
-const listFor = t => t === 'offers' ? DATA.offers : DATA.items.filter(i => i.cat === t);
+let DATA = { items: [], offers: [] }, TAB = 'offers', seeded = true, USER = null;
+let R = sessionStorage.getItem('adm-r'); // المطعم اللي نعدّلوا فيه: sw / bm / bh
+if (!REST[R]) R = null;
+const SW = () => R === 'sw';
+const cats = () => SW() ? CATS : REST[R].cats;
+const catOf = id => cats().find(c => c.id === id);
+const col = () => SW() ? (TAB === 'offers' ? 'offers' : 'items') : REST[R].col;
+const listFor = t => t === 'offers' && SW() ? DATA.offers : DATA.items.filter(i => i.cat === t);
 const hasVars = i => Array.isArray(i.vars) && i.vars.length > 0;
-const priceTxt = i => hasVars(i) ? i.vars.map(v => `${v.n} ${v.p}`).join(' • ') + ' د.ل' : (i.price !== null && i.price !== '' && i.price !== undefined ? `${i.price} د.ل` : '');
+const hasP = p => p !== null && p !== '' && p !== undefined;
+const priceTxt = i => {
+  if (!SW()) return [hasP(i.price) ? `${i.price}` : '', ...(i.vars || []).map(v => `${v.n} ${v.p}`)].filter(Boolean).join(' • ') + (hasP(i.price) || hasVars(i) ? ' د.ل' : '');
+  return hasVars(i) ? i.vars.map(v => `${v.n} ${v.p}`).join(' • ') + ' د.ل' : (hasP(i.price) ? `${i.price} د.ل` : '');
+};
+/* أيقونة القسم (ولا أيقونة الصنف في بيلاميا) */
+function catIcon(c, it) {
+  if (SW()) return ICONS[c.id] || '';
+  if (R === 'bm') return BM_ICONS[(it && it.icon) || c.icon] || BM_ICONS[c.icon] || '';
+  return `<i class="mk" style="--m:url(img/bh/i-${c.icon}.png)"></i>`;
+}
 
 /* ---------- toast ---------- */
 let tt;
@@ -238,30 +297,52 @@ $('#lform').onsubmit = async e => {
   catch (er) { $('#lerr').textContent = errMsg(er); }
   b.disabled = false;
 };
-$('#out').onclick = async () => { await S.logout(); if (S.MODE === 'local') show(null); };
+$('#out').onclick = $('#out2').onclick = async () => { await S.logout(); if (S.MODE === 'local') show(null); };
 
+const THEME = { sw: '#FFF7EA', bm: '#F6F5FC', bh: '#F4F4F4' };
 function show(user) {
+  const r = user && R ? R : '';
+  document.body.dataset.r = r;
+  document.querySelector('meta[name=theme-color]').content = THEME[r] || '#F5F4F8';
   $('#boot').classList.add('hide');
   $('#login').classList.toggle('hide', !!user);
-  $('#app').classList.toggle('hide', !user);
+  $('#pick').classList.toggle('hide', !user || !!R);
+  $('#app').classList.toggle('hide', !user || !R);
 }
 async function start(user) {
+  USER = user;
   show(user);
-  if (!user) return;
-  $('#who').textContent = S.MODE === 'local' ? 'وضع تجريبي' : user.email;
-  try { const d = await S.loadMenu(); DATA = { items: d.items, offers: d.offers }; seeded = d.seeded; }
-  catch (e) { toast(errMsg(e), true); }
+  if (!user || !R) return;
+  const r = REST[R];
+  $('#hlogo').src = r.logo;
+  $('#openMenu').href = r.page;
+  document.title = `${r.name} | لوحة التحكم`;
+  $('#who').textContent = r.name + ' • ' + (S.MODE === 'local' ? 'وضع تجريبي' : user.email);
+  DATA = { items: [], offers: [] }; $('#list').innerHTML = ''; drawTabs();
+  try {
+    if (SW()) { const d = await S.loadMenu(); DATA = { items: d.items, offers: d.offers }; seeded = d.seeded; }
+    else { const d = await S.loadItems(R); DATA = { items: d.items, offers: [] }; seeded = d.seeded; }
+  } catch (e) { toast(errMsg(e), true); }
   drawTabs(); draw();
 }
+function pickR(r) {
+  R = r; if (r) sessionStorage.setItem('adm-r', r); else sessionStorage.removeItem('adm-r');
+  TAB = !r ? TAB : r === 'sw' ? 'offers' : REST[r].cats[0].id;
+  scrollTo({ top: 0 }); start(USER);
+}
+if (R && R !== 'sw') TAB = REST[R].cats[0].id;
+$('#pick').onclick = e => { const b = e.target.closest('[data-r]'); if (b) pickR(b.dataset.r); };
+$('#sw').onclick = () => pickR(null);
 S.onUser(start);
 
 /* ---------- tabs + list ---------- */
 function drawTabs() {
-  $('#tabs').innerHTML = CATS.map(c => `<button class="tab ${c.id === TAB ? 'on' : ''}" data-tab="${c.id}">${ICONS[c.id]}${c.title}<b>${listFor(c.id).length}</b></button>`).join('');
+  $('#tabs').innerHTML = cats().map(c => `<button class="tab ${c.id === TAB ? 'on' : ''}" data-tab="${c.id}">${catIcon(c)}${c.title}<b>${listFor(c.id).length}</b></button>`).join('');
 }
 $('#tabs').onclick = e => { const t = e.target.closest('[data-tab]'); if (!t) return; TAB = t.dataset.tab; drawTabs(); draw(); scrollTo({ top: 0 }); };
 
 function thumb(x) {
+  if (!SW()) return x.img ? `<div class="th cover"><img src="${esc(x.img)}" alt="" loading="lazy"></div>` : `<div class="th">${catIcon(catOf(x.cat), x)}</div>`;
   if (TAB === 'offers') {
     const it = x.itemId && DATA.items.find(i => i.id === x.itemId);
     const src = x.img || (it && it.img);
@@ -277,27 +358,28 @@ const mini = f => `<div class="mini">${f.map(n => `<span style="background-image
 
 function draw() {
   const c = catOf(TAB), L = listFor(TAB);
-  $('#addTxt').textContent = TAB === 'offers' ? 'إضافة عرض' : `إضافة صنف في ${c.title}`;
-  $('#hint').textContent = TAB === 'offers'
+  $('#addTxt').textContent = TAB === 'offers' && SW() ? 'إضافة عرض' : `إضافة صنف في ${c.title}`;
+  $('#hint').textContent = TAB === 'offers' && SW()
     ? 'العروض تطلع فوق في أول المنيو وتتقلب وحدها. تقدر تدير عرض بتفاصيل (صورة + كلام + سعر) ولا صورة بس.'
     : 'اضغط ✏️ باش تعدّل، واضغط 👁️ باش يظهر في المنيو ولا ما يظهرش (من غير ما يتمسح)، والأسهم باش تبدّل الترتيب.';
   let b = '';
   if (S.MODE === 'local') b += `<div class="banner demo">⚠️ <div>وضع تجريبي: التعديلات تتحفظ في هذا الجهاز بس، والمنيو اللي يشوفوه الزباين ما يتغيرش لين نربطوا Firebase. <button class="btn ghost" id="reset" style="padding:4px 0;font-size:13px;text-decoration:underline">رجّع المنيو الأصلي</button></div></div>`;
   if (S.MODE === 'firebase' && !seeded) b += `<div class="banner seed"><b>قاعدة البيانات فاضية.</b><span>اضغط الزر باش ننقلوا المنيو الحالي (كل الأصناف والعروض) لقاعدة البيانات، وبعدها تعدّل عليه براحتك.</span><button class="btn pri" id="seed">انقل المنيو الحالي</button></div>`;
   $('#banners').innerHTML = b;
-  $('#reset') && ($('#reset').onclick = () => { if (confirm('متأكد؟ كل التعديلات التجريبية حتنمسح.')) { S.resetDemo(); start({ email: 'تجريبي' }); } });
-  $('#seed') && ($('#seed').onclick = async e => { e.target.disabled = true; try { await S.seed(); toast('تم نقل المنيو ✓'); await start({ email: $('#who').textContent }); } catch (er) { toast(errMsg(er), true); e.target.disabled = false; } });
+  $('#reset') && ($('#reset').onclick = () => { if (confirm('متأكد؟ كل التعديلات التجريبية حتنمسح.')) { S.resetDemo(); start(USER); } });
+  $('#seed') && ($('#seed').onclick = async e => { e.target.disabled = true; try { await S.seed(R); toast('تم نقل المنيو ✓'); await start(USER); } catch (er) { toast(errMsg(er), true); e.target.disabled = false; } });
 
   if (!L.length) { $('#list').innerHTML = `<div class="empty">ما فيش حاجة هني لتوا.<br>اضغط "إضافة" تحت.</div>`; return; }
   $('#list').innerHTML = L.map((x, k) => {
-    const title = TAB === 'offers' ? (x.title || (x.mode === 'image' ? 'عرض بصورة' : 'عرض')) : x.name;
-    const sub = TAB === 'offers'
+    const off = TAB === 'offers' && SW();
+    const title = off ? (x.title || (x.mode === 'image' ? 'عرض بصورة' : 'عرض')) : x.name;
+    const sub = off
       ? (x.mode === 'image' ? 'صورة بس' : [x.tag, x.text].filter(Boolean).join(' — '))
-      : (x.cat === 'half' ? (x.flavors || []).join(' • ') : (x.en || x.desc || ''));
-    const pr = TAB === 'offers' ? (x.price !== null && x.price !== '' && x.price !== undefined ? `${x.price} د.ل` : '') : priceTxt(x);
+      : (x.cat === 'half' && SW() ? (x.flavors || []).join(' • ') : (x.en || x.desc || x.note || ''));
+    const pr = off ? (hasP(x.price) ? `${x.price} د.ل` : '') : priceTxt(x);
     return `<div class="row ${x.hidden ? 'off' : ''}">
       ${thumb(x)}
-      <div class="inf"><h3>${esc(title)}${x.hidden ? '<span class="badge">لا يظهر في المنيو</span>' : ''}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}${pr ? `<div class="pr">${esc(pr)}</div>` : ''}</div>
+      <div class="inf"><h3>${esc(title)}${!SW() && x.tag ? `<span class="tg">${esc(x.tag)}</span>` : ''}${x.hidden ? '<span class="badge">لا يظهر في المنيو</span>' : ''}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}${pr ? `<div class="pr">${esc(pr)}</div>` : ''}</div>
       <div class="acts">
         <div class="mv"><button data-a="up" data-k="${k}" ${k ? '' : 'disabled'} aria-label="لفوق">${ic.up}</button><button data-a="down" data-k="${k}" ${k < L.length - 1 ? '' : 'disabled'} aria-label="لتحت">${ic.down}</button></div>
         <button data-a="vis" data-k="${k}" aria-label="يظهر / لا يظهر في المنيو">${x.hidden ? ic.eyeOff : ic.eye}</button>
@@ -322,7 +404,7 @@ $('#list').onclick = async e => {
     if (b.dataset.a === 'edit') return openForm(x);
     if (b.dataset.a === 'vis') { await put(c, { ...x, hidden: !x.hidden }); toast(x.hidden ? 'يظهر في المنيو ✓' : 'لا يظهر في المنيو ✓'); }
     if (b.dataset.a === 'del') {
-      const name = TAB === 'offers' ? (x.title || 'العرض هذا') : x.name;
+      const name = TAB === 'offers' && SW() ? (x.title || 'العرض هذا') : x.name;
       if (!confirm(`تبي تمسح "${name}" نهائياً؟\nلو تبي بس ما يظهرش في المنيو، اضغط زر العين.`)) return;
       await S.remove(c, x.id);
       if (c === 'offers') DATA.offers = DATA.offers.filter(o => o.id !== x.id); else DATA.items = DATA.items.filter(i => i.id !== x.id);
@@ -379,6 +461,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeForm(); });
 /* the picture this item had in the original menu (null = not an original item) */
 function origImg() {
   if (!F || !F.id) return null;
+  if (!SW()) { const d = defaultItems(R).find(x => x.id === F.id); return d && d.img ? d.img : null; }
   const d = (TAB === 'offers' ? DEFAULT_OFFERS : DEFAULT_ITEMS).find(x => x.id === F.id);
   return d ? (d.img || '') : null;
 }
@@ -397,6 +480,13 @@ function imgBlock(src, wide, note) {
 
 function openForm(x) {
   const isNew = !x;
+  if (!SW()) {
+    const L = listFor(TAB);
+    F = x ? structuredClone(x) : { id: S.newId(), cat: TAB, order: (L.at(-1)?.order ?? 0) + 1, hidden: false, name: '', en: '', price: null, vars: null, tag: '', icon: '', note: '', img: null };
+    renderForm(isNew);
+    M.classList.add('open'); OV.classList.add('open'); document.body.style.overflow = 'hidden'; M.scrollTop = 0;
+    return;
+  }
   const off = TAB === 'offers';
   if (off) F = x ? structuredClone(x) : { id: S.newId(), order: (DATA.offers.at(-1)?.order ?? 0) + 1, hidden: false, mode: 'details', tag: '', title: '', text: '', price: null, img: null, itemId: null };
   else {
@@ -408,7 +498,28 @@ function openForm(x) {
   M.scrollTop = 0;
 }
 
+function renderFormX(isNew) {
+  const c = catOf(TAB), r = REST[R];
+  const varHint = R === 'bh' ? 'مثلاً: دبل' : 'مثلاً: دبل، ولا نكهة ثانية';
+  let h = `<div class="mh"><h2>${isNew ? 'صنف جديد' : 'تعديل'} <small style="font-size:13px;color:var(--muted);font-weight:600">في ${esc(c.title)} — ${esc(r.name)}</small></h2><button type="button" class="ib" id="mx" aria-label="سكّر">${ic.x}</button></div>`;
+  h += `<div class="card"><label class="f"><span>الاسم</span><input class="in" id="name" value="${esc(F.name)}" placeholder="${R === 'bh' ? 'مثلاً: تشيز برجر' : 'مثلاً: كابتشينو'}"></label>`;
+  if (r.withEn) h += `<label class="f"><span>الاسم بالإنجليزي <small>(اختياري)</small></span><input class="in" id="en" dir="ltr" value="${esc(F.en)}"></label>`;
+  if (r.withTag) h += `<label class="f"><span>علامة صغيرة جنب الاسم <small>(اختياري — مثلاً: 4x ولا MIX)</small></span><input class="in" id="tag" dir="ltr" value="${esc(F.tag)}"></label>`;
+  h += `<label class="f" style="margin:0"><span>ملاحظة <small>(اختياري — مثلاً: القرفة اختياري)</small></span><input class="in" id="note" value="${esc(F.note)}"></label></div>`;
+  h += `<div class="card"><h4>السعر</h4>
+    <label class="f"><span>${R === 'bh' ? 'السعر (عادي)' : 'السعر'} <small>(خليه فاضي لو ما عندهش سعر)</small></span><input class="in num" id="price" inputmode="decimal" value="${esc(F.price ?? '')}" placeholder="د.ل"></label>
+    <div class="f" style="margin-bottom:8px"><span>أنواع ثانية بأسعارها <small>(اختياري — ${varHint})</small></span></div>
+    <div id="vars">${(F.vars || []).map((v, n) => `<div class="vrow"><input class="in n" placeholder="${varHint}" value="${esc(v.n)}"><input class="in p num" inputmode="decimal" placeholder="د.ل" value="${esc(v.p)}"><button type="button" data-rm="${n}" aria-label="حذف">${ic.x}</button></div>`).join('')}</div>
+    <button type="button" class="btn sec full" id="addv">+ زيد نوع</button></div>`;
+  h += imgBlock(F.img, false, 'لو حطيت صورة، الصنف يكبر شوية في المنيو وتطلع صورته. لو ما حطيتش، تطلع الأيقونة');
+  h += `<div class="card"><label class="switch">يظهر في المنيو<input type="checkbox" id="shown" ${F.hidden ? '' : 'checked'}></label></div>`;
+  h += `<div class="mf"><button type="button" class="btn sec" id="cancel">إلغاء</button><button type="submit" class="btn pri" id="saveBtn">حفظ</button></div>`;
+  M.innerHTML = h;
+  bindForm(isNew);
+}
+
 function renderForm(isNew) {
+  if (!SW()) return renderFormX(isNew);
   const off = TAB === 'offers', c = catOf(TAB);
   let h = `<div class="mh"><h2>${isNew ? (off ? 'عرض جديد' : 'صنف جديد') : 'تعديل'}${off ? '' : ` <small style="font-size:13px;color:var(--muted);font-weight:600">في ${c.title}</small>`}</h2><button type="button" class="ib" id="mx" aria-label="سكّر">${ic.x}</button></div>`;
 
@@ -458,7 +569,12 @@ function renderForm(isNew) {
 function readForm() {
   const v = id => M.querySelector('#' + id)?.value?.trim() ?? undefined;
   const num = s => s === '' || s === undefined ? null : Number(String(s).replace(',', '.').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
-  if (TAB === 'offers') {
+  if (!SW()) {
+    for (const k of ['name', 'en', 'tag', 'note']) { const x = v(k); if (x !== undefined) F[k] = x; }
+    F.price = num(v('price'));
+    const vs = [...M.querySelectorAll('#vars .vrow')].map(r => ({ n: r.querySelector('.n').value.trim(), p: num(r.querySelector('.p').value.trim()) }));
+    F.vars = vs.length ? vs : null;
+  } else if (TAB === 'offers') {
     for (const k of ['tag', 'title', 'text', 'itemId']) { const x = v(k); if (x !== undefined) F[k] = x || (k === 'itemId' ? null : ''); }
     if (M.querySelector('#price')) F.price = num(v('price'));
   } else {
@@ -479,12 +595,12 @@ function bindForm(isNew) {
     if (b.dataset.p === 'one' && hasVars(F)) { F.price = F.vars[0]?.p ?? null; F.vars = null; }
     renderForm(isNew);
   });
-  M.querySelector('#addv')?.addEventListener('click', () => { readForm(); F.vars.push({ n: '', p: '' }); renderForm(isNew); M.querySelector('#vars .vrow:last-child .n').focus(); });
+  M.querySelector('#addv')?.addEventListener('click', () => { readForm(); (F.vars ||= []).push({ n: '', p: '' }); renderForm(isNew); M.querySelector('#vars .vrow:last-child .n').focus(); });
   M.querySelector('#vars')?.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; readForm(); F.vars.splice(+b.dataset.rm, 1); if (!F.vars.length) { F.vars = null; } renderForm(isNew); });
   M.querySelector('#file').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     const p = M.querySelector('#prev'); p.textContent = 'لحظة…';
-    try { readForm(); F.img = await compress(f, TAB === 'offers' && F.mode === 'image' ? 1200 : 800); renderForm(isNew); }
+    try { readForm(); F.img = await compress(f, SW() && TAB === 'offers' && F.mode === 'image' ? 1200 : 800); renderForm(isNew); }
     catch (er) { toast(er.message, true); p.textContent = 'ما فيش صورة'; }
   };
   M.querySelector('#noimg').onclick = () => { readForm(); F.img = null; renderForm(isNew); };
@@ -495,9 +611,13 @@ function bindForm(isNew) {
 M.onsubmit = async e => {
   e.preventDefault(); readForm();
   // التحقق
-  const off = TAB === 'offers';
+  const off = TAB === 'offers' && SW();
   let bad = '';
-  if (off) {
+  if (!SW()) {
+    if (!F.name) bad = 'اكتب اسم الصنف';
+    else if (F.price !== null && isNaN(F.price)) bad = 'السعر لازم يكون رقم';
+    else if (hasVars(F) && F.vars.some(v => !v.n || v.p === null || isNaN(v.p))) bad = 'كمّل اسم وسعر كل نوع (السعر رقم)';
+  } else if (off) {
     if (F.mode === 'image' && !F.img) bad = 'لازم تحط صورة للعرض';
     if (F.mode !== 'image' && !F.title) bad = 'اكتب عنوان العرض';
     if (F.price !== null && isNaN(F.price)) bad = 'السعر لازم يكون رقم';
@@ -508,7 +628,7 @@ M.onsubmit = async e => {
     else if (F.price === null || isNaN(F.price)) bad = 'اكتب السعر (رقم)';
   }
   if (bad) return toast(bad, true);
-  if (TAB === 'half') F.flavors = F.flavors.filter(Boolean);
+  if (SW() && TAB === 'half') F.flavors = F.flavors.filter(Boolean);
   const btn = M.querySelector('#saveBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
   try { await put(col(), F); toast('تم الحفظ ✓'); closeForm(); drawTabs(); draw(); }
   catch (er) { toast(errMsg(er), true); btn.disabled = false; btn.textContent = 'حفظ'; }
@@ -525,55 +645,79 @@ $('#forgot').onclick = async () => {
   catch (er) { $('#lerr').textContent = errMsg(er); }
 };
 
-/* ---------- QR كود المنيو ---------- */
-const MENU_URL = new URL('./', location.href).href;
+/* ---------- QR كود: لكل مطعم بروحه، وواحد عام للثلاثة ---------- */
+const BASE = new URL('./', location.href).href;
+const QR = {
+  all: { url: BASE, file: 'menu-qr-all.png', title: 'امسح الكود واختار المطعم', bg: '#F5F4F8', pat: null, bar: null, card: '#fff', dot: '#26223A', text: '#26223A', url2: '#6F6A80', top: ['img/bm/logo.png', 'img/logo.webp', 'img/bh/logo-round.png'], mid: null, hint: 'الكود هذا يفتح صفحة فيها الثلاث مطاعم، والزبون يختار. حطه في مكان يجمع الثلاثة.' },
+  sw: { url: BASE + 'slicewing.html', file: 'slicewing-menu-qr.png', title: 'امسح الكود وشوف المنيو', bg: '#FFF7EA', pat: 'img/pattern.jpg', patA: .7, bar: '#F64C04', card: '#fff', dot: '#1D2B3E', text: '#9B2C0B', url2: '#F64C04', top: ['img/logo.webp'], mid: 'img/logo.webp' },
+  bm: { url: BASE + 'bellamia.html', file: 'bellamia-menu-qr.png', title: 'امسح الكود وشوف المنيو', bg: '#706EB2', pat: 'img/bm/snow.webp', patA: .25, bar: '#ffffff', card: '#fff', dot: '#3A3870', text: '#ffffff', url2: '#DCDBF3', top: ['img/bm/logo-white.png'], mid: 'img/bm/logo.png' },
+  bh: { url: BASE + 'burger.html', file: 'burgerhouse-menu-qr.png', title: 'امسح الكود وشوف المنيو', bg: '#0B0B0B', pat: 'img/bh/pattern.webp', patA: 1, bar: '#ffffff', card: '#fff', dot: '#0B0B0B', text: '#ffffff', url2: '#BDBDBD', top: ['img/bh/logo-round.png'], mid: 'img/bh/logo-round.png' }
+};
 let qrLib;
 const loadImg = src => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = src; });
-async function makeQR() {
+async function makeQR(q) {
   if (!qrLib) qrLib = await new Promise((r, j) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; sc.onload = () => r(window.qrcode); sc.onerror = j; document.head.appendChild(sc); });
-  await Promise.all([document.fonts.load('900 64px Rubik'), document.fonts.load('700 34px "Baloo Bhai 2"')]);
-  const [logo, pat] = await Promise.all([loadImg('img/logo.webp'), loadImg('img/pattern.jpg')]);
+  await Promise.all([document.fonts.load('900 64px Rubik'), document.fonts.load('600 34px Rubik')]);
+  const tops = await Promise.all(q.top.map(loadImg));
+  const pat = q.pat ? await loadImg(q.pat) : null, mid = q.mid ? await loadImg(q.mid) : null;
   const W = 1200, H = 1500, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
   // الخلفية
-  c.fillStyle = '#FFF7EA'; c.fillRect(0, 0, W, H);
-  c.globalAlpha = .7; for (let x = 0; x < W; x += 520) for (let y = 0; y < H; y += 520) c.drawImage(pat, x, y, 520, 520 * pat.height / pat.width); c.globalAlpha = 1;
-  c.fillStyle = '#F64C04'; c.fillRect(0, 0, W, 18); c.fillRect(0, H - 18, W, 18);
-  // الشعار فوق
-  const lw = 330, lh = lw * logo.height / logo.width; c.drawImage(logo, (W - lw) / 2, 60, lw, lh);
+  c.fillStyle = q.bg; c.fillRect(0, 0, W, H);
+  if (pat) { c.globalAlpha = q.patA; const pw = 520, ph = pw * pat.height / pat.width; for (let x = 0; x < W; x += pw) for (let y = 0; y < H; y += ph) c.drawImage(pat, x, y, pw, ph); c.globalAlpha = 1; }
+  if (q.bar) { c.fillStyle = q.bar; c.fillRect(0, 0, W, 18); c.fillRect(0, H - 18, W, 18); }
+  // الشعار (ولا الشعارات) فوق
+  let lh;
+  if (tops.length === 1) { const lg = tops[0], lw = Math.min(330, 300 * lg.width / lg.height); lh = lw * lg.height / lg.width; c.drawImage(lg, (W - lw) / 2, 60, lw, lh); }
+  else {
+    const sz = 220, gap = 40, x0 = (W - (sz * 3 + gap * 2)) / 2; lh = sz;
+    const tile = ['#F1F0FB', '#FFF7EA', '#0B0B0B'];
+    tops.forEach((lg, k) => {
+      const x = x0 + k * (sz + gap), y = 60;
+      c.save(); c.shadowColor = 'rgba(38,34,58,.25)'; c.shadowBlur = 30; c.shadowOffsetY = 12; c.fillStyle = tile[k]; c.beginPath(); c.roundRect(x, y, sz, sz, 56); c.fill(); c.restore();
+      const m = sz * .82, s2 = Math.min(m / lg.width, m / lg.height), w2 = lg.width * s2, h2 = lg.height * s2; c.drawImage(lg, x + (sz - w2) / 2, y + (sz - h2) / 2, w2, h2);
+    });
+  }
   // كرت الكود
   const box = 800, bx = (W - box) / 2, by = 60 + lh + 40;
-  c.save(); c.shadowColor = 'rgba(155,44,11,.25)'; c.shadowBlur = 40; c.shadowOffsetY = 16;
-  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(bx, by, box, box, 48); c.fill(); c.restore();
-  const qr = qrLib(0, 'H'); qr.addData(MENU_URL); qr.make();
+  c.save(); c.shadowColor = 'rgba(0,0,0,.25)'; c.shadowBlur = 40; c.shadowOffsetY = 16;
+  c.fillStyle = q.card; c.beginPath(); c.roundRect(bx, by, box, box, 48); c.fill(); c.restore();
+  const qr = qrLib(0, 'H'); qr.addData(q.url); qr.make();
   const n = qr.getModuleCount(), pad = 60, cell = (box - pad * 2) / n;
-  c.fillStyle = '#1D2B3E';
+  c.fillStyle = q.dot;
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) c.fillRect(bx + pad + k * cell, by + pad + r * cell, cell + .6, cell + .6);
   // الشعار في النص
-  const cs = (box - pad * 2) * .24, cx0 = bx + (box - cs) / 2, cy0 = by + (box - cs) / 2;
-  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(cx0 - 12, cy0 - 12, cs + 24, cs + 24, 26); c.fill();
-  const lh2 = cs * logo.height / logo.width; c.drawImage(logo, cx0, cy0 + (cs - lh2) / 2, cs, lh2);
+  if (mid) {
+    const cs = (box - pad * 2) * .24, cx0 = bx + (box - cs) / 2, cy0 = by + (box - cs) / 2;
+    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(cx0 - 12, cy0 - 12, cs + 24, cs + 24, 26); c.fill();
+    const s3 = Math.min(cs / mid.width, cs / mid.height), w3 = mid.width * s3, h3 = mid.height * s3;
+    c.drawImage(mid, cx0 + (cs - w3) / 2, cy0 + (cs - h3) / 2, w3, h3);
+  }
   // الكلام
   c.direction = 'rtl'; c.textAlign = 'center';
-  c.fillStyle = '#9B2C0B'; c.font = '900 68px Rubik'; c.fillText('امسح الكود وشوف المنيو', W / 2, by + box + 120);
-  c.direction = 'ltr'; c.fillStyle = '#F64C04'; c.font = '700 36px "Baloo Bhai 2"'; c.fillText(MENU_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, by + box + 185);
+  c.fillStyle = q.text; c.font = '900 68px Rubik'; c.fillText(q.title, W / 2, by + box + 120);
+  c.direction = 'ltr'; c.fillStyle = q.url2; c.font = '600 34px Rubik'; c.fillText(q.url.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, by + box + 185);
   return cv;
 }
-$('#qrBtn').onclick = async () => {
-  M.innerHTML = `<div class="mh"><h2>QR كود المنيو</h2><button type="button" class="ib" id="mx" aria-label="سكّر">${ic.x}</button></div>
+function openQR(key) {
+  const q = QR[key];
+  const name = key === 'all' ? 'الثلاث مطاعم' : REST[key].name;
+  M.innerHTML = `<div class="mh"><h2>QR كود <small style="font-size:14px;color:var(--muted);font-weight:600">${esc(name)}</small></h2><button type="button" class="ib" id="mx" aria-label="سكّر">${ic.x}</button></div>
     <div class="qrprev" id="qrp"><div class="spin" style="border-color:var(--cream2);border-top-color:var(--orange);width:30px;height:30px"></div></div>
-    <div class="urlbox"><code>${esc(MENU_URL)}</code><button type="button" class="btn sec" id="copy" style="padding:8px 14px">نسخ الرابط</button></div>
-    <p class="hint" style="margin:0 2px 12px">الكود هذا يفتح المنيو على طول. نزّله وحطه على الطاولات ولا الباب ولا المنشورات. أي تعديل تديره في المنيو يطلع للزباين من غير ما تبدّل الكود.</p>
-    <div class="mf"><button type="button" class="btn sec" id="cancel">سكّر</button><a class="btn pri" id="dl" download="slicewing-menu-qr.png" style="flex:1;text-decoration:none;pointer-events:none;opacity:.6">تنزيل الصورة</a></div>`;
+    <div class="urlbox"><code>${esc(q.url)}</code><button type="button" class="btn sec" id="copy" style="padding:8px 14px">نسخ الرابط</button></div>
+    <p class="hint" style="margin:0 2px 12px">${q.hint || `الكود هذا يفتح منيو ${esc(name)} على طول. نزّله وحطه على الطاولات ولا الباب ولا المنشورات. أي تعديل تديره في المنيو يطلع للزباين من غير ما تبدّل الكود.`}</p>
+    <div class="mf"><button type="button" class="btn sec" id="cancel">سكّر</button><a class="btn pri" id="dl" download="${q.file}" style="flex:1;text-decoration:none;pointer-events:none;opacity:.6">تنزيل الصورة</a></div>`;
   M.classList.add('open'); OV.classList.add('open'); document.body.style.overflow = 'hidden';
   M.querySelector('#mx').onclick = M.querySelector('#cancel').onclick = closeForm;
-  M.querySelector('#copy').onclick = async () => { try { await navigator.clipboard.writeText(MENU_URL); toast('تم نسخ الرابط ✓'); } catch (e) { toast(MENU_URL); } };
-  try {
-    const cv = await makeQR(), url = cv.toDataURL('image/png');
+  M.querySelector('#copy').onclick = async () => { try { await navigator.clipboard.writeText(q.url); toast('تم نسخ الرابط ✓'); } catch (e) { toast(q.url); } };
+  makeQR(q).then(cv => {
+    const url = cv.toDataURL('image/png');
     M.querySelector('#qrp').innerHTML = `<img src="${url}" alt="QR">`;
     const a = M.querySelector('#dl'); a.href = url; a.style.pointerEvents = ''; a.style.opacity = '';
-  } catch (e) { M.querySelector('#qrp').textContent = 'ما قدرناش نديروا الكود، تأكد من النت وعاود'; }
-};
+  }).catch(() => { M.querySelector('#qrp').textContent = 'ما قدرناش نديروا الكود، تأكد من النت وعاود'; });
+}
+$('#qrBtn').onclick = () => openQR(R);
+$('#qrAll').onclick = () => openQR('all');
 
 </script>
 </body>

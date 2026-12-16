@@ -1,0 +1,166 @@
+/* =========================================================
+   منيو بيلاميا — منقول من المنيو المطبوع (فرع قوز التيك) وبوستر "شتاء بيلاميا".
+   p = السعر بالدينار، v = أنواع/أحجام بأسعارها، en = الاسم بالإنجليزي.
+   ========================================================= */
+
+export const BM_WINTER = [
+  { id: 'w1', name: 'وايت موكا',   en: 'White Mocha',     p: 19, img: 'img/bm/w-whitemocha.webp' },
+  { id: 'w2', name: 'موكا',        en: '',                p: 17, img: 'img/bm/w-mocha.webp' },
+  { id: 'w3', name: 'هوت شوكلت',   en: 'Hot Chocolate',   p: 21, img: 'img/bm/w-hotchoc.webp' },
+  { id: 'w4', name: 'هوت لوتس',    en: 'Hot Lotus',       p: 20, img: 'img/bm/w-lotus.webp' },
+  { id: 'w5', name: 'هوت بستاشيو', en: 'Hot Pistachio',   p: 22, img: 'img/bm/w-pistachio.webp' },
+  { id: 'w6', name: 'كاستردا',     en: 'Custarda',        p: 14, img: 'img/bm/w-custarda.webp', note: 'القرفة اختياري' },
+];
+
+/* icon keys: cup, iced, croissant, donut, juice, crepe, pancake, shake, toast, sandwich, egg, cake, water, tea */
+export const BM_SECTIONS = [
+  {
+    id: 'cafe', title: 'القهوة والشاي', en: 'Cafe & Tea', banner: 'img/bm/b-cafe.webp', icon: 'cup',
+    items: [
+      { name: 'اسبريسو', en: '', p: 5, v: [{ n: 'دبل', p: 6 }] },
+      { name: 'كريمة', en: '', p: 6, v: [{ n: 'دبل', p: 8 }] },
+      { name: 'مكياتو كافي', en: '', p: 6, v: [{ n: 'دبل', p: 9 }] },
+      { name: 'نص نص', en: '', p: 6, v: [{ n: 'دبل', p: 9 }] },
+      { name: 'كابتشينو', en: '', p: 8, v: [{ n: 'دبل', p: 12 }] },
+      { name: 'قهوة عربية', en: '', p: 7, v: [{ n: 'دبل', p: 9 }] },
+      { name: 'كافي لاتيه', en: 'Coffee Latte', p: 10 },
+      { name: 'كافي لاتيه كراميلو', en: 'Coffee Latte Caramel', p: 12 },
+      { name: 'أمريكان كافي', en: 'American Coffee', p: 6 },
+      { name: 'موكا كافي', en: 'Moka Coffee', p: 17 },
+      { name: 'نسكافي', en: 'Nescafé', p: 8 },
+      { name: 'اسبريسو جيلاتو', en: 'Espresso Gelato', p: 9 },
+      { name: 'معدلة', en: 'Mieadli', p: 6 },
+      { name: 'خلطة', en: 'Khalta', p: 10 },
+      { name: 'شاي', en: 'Tea', p: 4, icon: 'tea' },
+      { name: 'أيس امريكانو', en: 'Ice Americano', p: 10, icon: 'iced' },
+      { name: 'أيس كافي', en: 'Ice Coffee', p: 15, icon: 'iced' },
+      { name: 'هوت بستاشيو', en: 'Hot Pistachio', p: 22 },
+      { name: 'هوت شوكلت', en: 'Hot Chocolate', p: 21 },
+      { name: 'وايت موكا', en: 'White Mocha', p: 19 },
+      { name: 'مياه معدنية', en: 'Water Natural', p: 1, icon: 'water' },
+    ],
+  },
+  {
+    id: 'pastry', title: 'المعجنات', en: 'Pastry', banner: 'img/bm/b-pastry.webp', icon: 'croissant',
+    items: [
+      { name: 'كرواسون شكلاطة', en: 'Chocolate Croissant', p: 14 },
+      { name: 'كرواسون بكريمة الفستق', en: 'Croissant with Pistachio Cream', p: 16 },
+      { name: 'كرواسون الحبوب', en: 'Whole Grain Croissant', p: 11 },
+      { name: 'كرواسون بالعسل الطبيعي', en: 'Croissant with Natural Honey', p: 12 },
+      { name: 'كرواسون بندق', en: 'Hazelnut Croissant', p: 14 },
+      { name: 'كرواسون كاستردا', en: '', p: 12, v: [{ n: 'كاستردا + فراولة', p: 14 }] },
+      { name: 'كرواسون لوز', en: 'Almond Croissant', p: 12 },
+      { name: 'كرواسون الحبوب بالجبنة', en: 'Grain Croissant with Cheese', p: 13 },
+      { name: 'كرواسون جبنة بالعسل', en: 'Cheese and Honey Croissant', p: 15 },
+      { name: 'كرواسون لوتس', en: 'Lotus Croissant', p: 14 },
+      { name: 'كرواسون فراولة', en: 'Strawberry Croissant', p: 10 },
+      { name: 'كرواسون سادة', en: 'Plain Croissant', p: 10 },
+      { name: 'بيكان', en: 'Pecan', p: 12 },
+      { name: 'دونات', en: '', p: 14, v: [{ n: 'دونات فراولة', p: 12 }], icon: 'donut' },
+      { name: 'بامبلوني', en: '', vOnly: true, v: [{ n: 'فستق', p: 12 }, { n: 'كاستردا', p: 14 }, { n: 'شوكولاتة', p: 12 }], icon: 'donut' },
+    ],
+  },
+  {
+    id: 'cake', title: 'الكيك والمافن', en: 'Muffins & Cake', banner: 'img/bm/b-muffin.webp', icon: 'cake',
+    items: [
+      { name: 'الكيك حسب العرض', en: 'Cake according to the offer' },
+    ],
+  },
+  {
+    id: 'crepe', title: 'الكريب والبان كيك', en: 'Crepe & Pancake', banner: 'img/bm/b-crepe.webp', icon: 'crepe',
+    items: [
+      { name: 'كريب شوكولاتة', en: 'Crepe Chocolate', p: 22 },
+      { name: 'كريب نوتيلا والمكسرات', en: 'Chocolate and Nut Crepe', p: 23 },
+      { name: 'كريب كامل', en: 'Crepe Full', p: 32 },
+      { name: 'كريب نوتيلا والجيلاتي', en: 'Crepe Nutella and Gelato', p: 24 },
+      { name: 'كريب فستق', en: 'Pistachio Crepe', p: 24 },
+      { name: 'كريب لوتس', en: 'Lotus Crepe', p: 21 },
+      { name: 'كريب بندق', en: 'Hazelnut Crepe', p: 21 },
+      { name: 'كريب فواكة', en: 'Fruit Crepe', p: 28 },
+      { name: 'كريب فوتشيني', en: '', p: 31, v: [{ n: 'جيلاتو', p: 29 }, { n: 'مكسرات', p: 28 }] },
+      { name: 'بان كيك كلاسيك', en: 'Pancake Classic', p: 12, icon: 'pancake' },
+      { name: 'بان كيك عسل', en: 'Pancake Honey', p: 18, icon: 'pancake' },
+      { name: 'بان كيك شوكولاتة', en: 'Pancake Chocolate', p: 21, icon: 'pancake' },
+      { name: 'بان كيك شوكولاتة ومكسرات', en: 'Chocolate and Nut Pancakes', p: 24, icon: 'pancake' },
+      { name: 'بان كيك فستق', en: 'Pancake Pistachio', p: 23, icon: 'pancake' },
+      { name: 'بان كيك فواكة', en: 'Pancake Fruit', p: 21, icon: 'pancake' },
+      { name: 'بان كيك لوتس', en: 'Pancake Lotus', p: 22, icon: 'pancake' },
+      { name: 'ميني بان كيك شكلاطة', en: 'Mini Pancake Chocolate', p: 19, v: [{ n: 'فستق', p: 21 }, { n: 'شكلاطة ومكسرات', p: 23 }, { n: 'لوتس', p: 19 }], icon: 'pancake' },
+    ],
+  },
+  {
+    id: 'cold', title: 'المشروبات الباردة', en: 'Cold Drink', banner: 'img/bm/b-cold.webp', icon: 'juice',
+    items: [
+      { name: 'عصير فراولة', en: 'Strawberry Juice', p: 12 },
+      { name: 'عصير كوكتيل', en: 'Fruit Cocktail Juice', p: 14 },
+      { name: 'عصير أفوكادو', en: 'Avocado Juice', p: 19, v: [{ n: 'أفوكادو كامل', p: 26 }] },
+      { name: 'عصير برتقال', en: 'Orange Juice', p: 13 },
+      { name: 'عصير مانجا', en: 'Mango Juice', p: 13 },
+      { name: 'عصير كيوي', en: 'Kiwi Juice', p: 16 },
+      { name: 'عصير أناناس', en: 'Pineapple Juice', p: 16, v: [{ n: 'أناناس نعناع', p: 18 }] },
+      { name: 'عصير ليمون', en: 'Lemon Juice', p: 12, v: [{ n: 'ليمون نعناع', p: 15 }] },
+      { name: 'سموتي فراولة', en: 'Strawberry Smoothie', p: 18 },
+      { name: 'سموتي مانجا', en: 'Mango Smoothie', p: 20 },
+      { name: 'أفوكادو بالعسل', en: 'Avocado with Honey', p: 21, v: [{ n: 'أفوكادو بالعسل والمكسرات', p: 26 }] },
+      { name: 'فروبي فراولة', en: 'Froby Strawberry', p: 14 },
+      { name: 'فروبي مانجا', en: 'Froby Mango', p: 15 },
+      { name: 'فروبي موز', en: 'Froby Banana', p: 15 },
+      { name: 'فروبي مانجا + فراولة', en: 'Froby Mango + Strawberry', p: 17 },
+      { name: 'فروبي موز + فراولة', en: 'Froby Banana + Strawberry', p: 17 },
+      { name: 'ايس شوكلت', en: 'Ice Chocolate', p: 17, icon: 'iced' },
+    ],
+  },
+  {
+    id: 'mojito', title: 'الموهيتو', en: 'Mojito', banner: 'img/bm/b-mojito.webp', icon: 'iced',
+    items: [
+      { name: 'موهيتو أناناس', en: 'Pineapple Mojito', p: 16 },
+      { name: 'موهيتو فراولة', en: 'Strawberry Mojito', p: 16 },
+      { name: 'موهيتو نعناع', en: 'Mint Mojito', p: 16 },
+      { name: 'موهيتو كرز', en: 'Cherry Mojito', p: 16 },
+      { name: 'موهيتو رمان', en: 'Pomegranate Mojito', p: 16 },
+      { name: 'موهيتو مانجا', en: 'Mango Mojito', p: 16 },
+      { name: 'موهيتو بلو سكاي', en: 'Blue Sky Mojito', p: 16 },
+      { name: 'موهيتو بلاك بيري', en: 'Blackberry Mojito', p: 16 },
+      { name: 'موهيتو بلو بيري', en: 'Blueberry Mojito', p: 16 },
+    ],
+  },
+  {
+    id: 'shake', title: 'الميلك شيك', en: 'Milkshake', banner: 'img/bm/b-shake.webp', icon: 'shake',
+    items: [
+      { name: 'ميلك شيك كندر', en: 'Kinder Milkshake', p: 24 },
+      { name: 'ميلك شيك سنكرز', en: 'Snickers Milkshake', p: 23 },
+      { name: 'ميلك شيك باونتي', en: 'Bounty Milkshake', p: 23 },
+      { name: 'ميلك شيك نوتيلا', en: 'Nutella Milkshake', p: 21 },
+      { name: 'ميلك شيك فستق', en: 'Pistachio Milkshake', p: 21 },
+      { name: 'ميلك شيك كرز', en: 'Cherry Milkshake', p: 20 },
+      { name: 'ميلك شيك بندق', en: 'Hazelnut Milkshake', p: 20 },
+      { name: 'ميلك شيك فراولة', en: 'Strawberry Milkshake', p: 18 },
+      { name: 'ميلك شيك مانجا', en: 'Mango Milkshake', p: 19 },
+      { name: 'ميلك شيك غلال الغابة', en: 'Forest Fruit Milkshake', p: 19 },
+    ],
+  },
+  {
+    id: 'breakfast', title: 'الفطور والساندوتش', en: 'Breakfast & Sandwich', banner: 'img/bm/b-toast.webp', icon: 'toast',
+    items: [
+      { name: 'توست تونة 3 طبقات', en: 'Tuna Toast 3 Layers', p: 22 },
+      { name: 'توست أومليت بالجبنة', en: 'Omelette with Cheese', p: 20 },
+      { name: 'توست أومليت سلامي', en: 'Toasted Salami Omelette', p: 22 },
+      { name: 'توست دجاج', en: 'Toasted Chicken', p: 24 },
+      { name: 'كلوب ساندوتش', en: 'Club Sandwich', p: 23, icon: 'sandwich' },
+      { name: 'تونة ساندوتش', en: 'Tuna Sandwich', p: 22, icon: 'sandwich' },
+      { name: 'أومليت ساندوتش', en: 'Omelette Sandwich', p: 20, icon: 'sandwich' },
+    ],
+  },
+];
+
+/* صباح بيلاميا — الصفحة المطبوعة ما فيهاش أسعار */
+export const BM_MORNING = {
+  id: 'morning', title: 'صباح بيلاميا', en: '',
+  hours: 'من 8:30 صباحاً لين 12:30 ظهراً',
+  groups: [
+    { name: 'بيلاميا لايت', en: 'Bellamia Lite', list: ['صحن الخضروات', 'صحن الأجبان', 'صحن بيض عيون', 'صحن شكشوكه', 'سلة خبز'] },
+    { name: 'إفطار بيلاميا', en: 'Bellamia Breakfast', list: ['صحن فول', 'صحن الخضروات والأجبان', 'صحن فواكه', 'صحن مكسرات', 'صحن شكشوكه', 'سلة خبز', 'هريسه', 'زيتون', 'عسل', 'قشطه و مربى', 'زيت و زعتر'] },
+    { name: 'الأومليت', en: 'Omelette', list: ['أومليت', 'أومليت جبنة', 'أومليت خضار', 'أومليت فطر'],
+      note: 'كل صنف بالإضافة للأومليت يحتوي على', extra: ['شرائح توست أو خبز', 'جرجير طماطم خيار', 'مكعبات جبن'] },
+  ],
+};
