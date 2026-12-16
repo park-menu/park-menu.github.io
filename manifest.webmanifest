@@ -1,17 +1,17 @@
 {
-  "name": "Slice & Wing | المنيو",
-  "short_name": "Slice & Wing",
-  "description": "منيو Slice & Wing — بيتزا • كنتاكي • معجنات",
+  "name": "المنيو | Slice & Wing • Bellamia • Burger House",
+  "short_name": "المنيو",
+  "description": "منيو Slice & Wing وبيلاميا وبرجر هاوس",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FFF7EA",
-  "theme_color": "#F64C04",
+  "background_color": "#F5F4F8",
+  "theme_color": "#26223A",
   "icons": [
-    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "img/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "img/menu-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/menu-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/menu-icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
