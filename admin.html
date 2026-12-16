@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F4F8">
 <meta name="robots" content="noindex">
-<title>Slice &amp; Wing | لوحة التحكم</title>
+<title>لوحة التحكم | المنيو</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="لوحة Slice &amp; Wing">
+<meta name="apple-mobile-web-app-title" content="لوحة المنيو">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -312,6 +312,7 @@ function show(user) {
 async function start(user) {
   USER = user;
   show(user);
+  document.title = 'لوحة التحكم | المنيو';
   if (!user || !R) return;
   const r = REST[R];
   $('#hlogo').src = r.logo;
